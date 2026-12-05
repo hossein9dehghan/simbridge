@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Only what is seen before Compose draws: no bar, and the paper (or ink) of the first screen. -->
+    <style name="Theme.SimBridge" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/window</item>
+        <item name="android:colorBackground">@color/window</item>
+        <item name="android:windowSplashScreenBackground" tools:targetApi="31">@color/window</item>
+        <item name="android:windowLayoutInDisplayCutoutMode" tools:targetApi="28">@integer/cutout</item>
+    </style>
+
+    <!-- MainActivity only passes on where to go. -->
+    <style name="Theme.SimBridge.Pass" parent="android:Theme.NoDisplay" />
+
+    <!-- Always dark, like the call itself. -->
+    <style name="Theme.SimBridge.Call" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#FF1B1B1B</item>
+        <item name="android:colorBackground">#FF1B1B1B</item>
+        <item name="android:windowLayoutInDisplayCutoutMode" tools:targetApi="28">@integer/cutout</item>
+    </style>
+</resources>

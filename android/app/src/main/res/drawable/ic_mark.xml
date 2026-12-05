@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Placeholder until U-01: two SIM cards, one seen through the other (BrandMark of the iOS app). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#FFFFFF"
+        android:fillType="evenOdd"
+        android:pathData="M37.46,32.00 L48.33,32.00 Q49.46,32.00 50.26,32.80 L58.48,41.02 Q59.28,41.82 59.28,42.95 L59.28,59.98 A5.46,5.46 0 0,1 53.82,65.44 L37.46,65.44 A5.46,5.46 0 0,1 32.00,59.98 L32.00,37.46 A5.46,5.46 0 0,1 37.46,32.00 Z M54.18,42.56 L65.05,42.56 Q66.18,42.56 66.98,43.36 L75.20,51.58 Q76.00,52.38 76.00,53.51 L76.00,70.54 A5.46,5.46 0 0,1 70.54,76.00 L54.18,76.00 A5.46,5.46 0 0,1 48.72,70.54 L48.72,48.02 A5.46,5.46 0 0,1 54.18,42.56 Z" />
+</vector>

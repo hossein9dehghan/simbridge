@@ -1,0 +1,2063 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "Airplane Mode": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Airplane Mode"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حالت هواپیما"
+          }
+        }
+      }
+    },
+    "Airplane mode is off.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Airplane mode is off."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حالت هواپیما خاموش است."
+          }
+        }
+      }
+    },
+    "Airplane mode is on.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Airplane mode is on."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حالت هواپیما روشن است."
+          }
+        }
+      }
+    },
+    "Another call is in the way.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Another call is in the way."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تماس دیگری در جریان است."
+          }
+        }
+      }
+    },
+    "Call": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Call"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تماس"
+          }
+        }
+      }
+    },
+    "Call ${recipient}": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Call ${recipient}"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تماس با ${recipient}"
+          }
+        }
+      }
+    },
+    "Call on Second Line": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Call on Second Line"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تماس با خط دوم"
+          }
+        }
+      }
+    },
+    "Calls with the SIM of your Android phone.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calls with the SIM of your Android phone."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "با سیم‌کارت گوشی اندروید تماس می‌گیرد."
+          }
+        }
+      }
+    },
+    "Changing settings is switched off on your Android phone. Switch it on in the app there.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Changing settings is switched off on your Android phone. Switch it on in the app there."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تغییر تنظیم‌ها روی گوشی اندروید خاموش است. آن را در برنامه‌ی همان گوشی روشن کنید."
+          }
+        }
+      }
+    },
+    "Do Not Disturb": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Do Not Disturb"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مزاحم نشوید"
+          }
+        }
+      }
+    },
+    "Do Not Disturb is off.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Do Not Disturb is off."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "«مزاحم نشوید» خاموش است."
+          }
+        }
+      }
+    },
+    "Do Not Disturb is on.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Do Not Disturb is on."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "«مزاحم نشوید» روشن است."
+          }
+        }
+      }
+    },
+    "Emergency calls can’t go through this app. Dial the number in the Phone app of either phone.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Emergency calls can’t go through this app. Dial the number in the Phone app of either phone."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تماس اضطراری از این اپ ممکن نیست. شماره را در اپ تلفن یکی از دو گوشی بگیرید."
+          }
+        }
+      }
+    },
+    "Flashlight": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Flashlight"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "چراغ‌قوه"
+          }
+        }
+      }
+    },
+    "Message": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Message"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "پیام"
+          }
+        }
+      }
+    },
+    "Mobile Data": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mobile Data"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "داده‌ی موبایل"
+          }
+        }
+      }
+    },
+    "Mobile data is off.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mobile data is off."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "داده‌ی موبایل خاموش است."
+          }
+        }
+      }
+    },
+    "Mobile data is on.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mobile data is on."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "داده‌ی موبایل روشن است."
+          }
+        }
+      }
+    },
+    "No Android phone is paired yet. Open the app to pair one.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No Android phone is paired yet. Open the app to pair one."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هنوز گوشی اندرویدی جفت نشده است. برای جفت کردن، اپ را باز کنید."
+          }
+        }
+      }
+    },
+    "Not during a call.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not during a call."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "وسط تماس نمی‌شود."
+          }
+        }
+      }
+    },
+    "Open the app and try again.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open the app and try again."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اپ را باز کنید و دوباره امتحان کنید."
+          }
+        }
+      }
+    },
+    "Person": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Person"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "شخص"
+          }
+        }
+      }
+    },
+    "Set Airplane Mode of Android Phone": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Set Airplane Mode of Android Phone"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حالت هواپیمای گوشی اندروید"
+          }
+        }
+      }
+    },
+    "Set Do Not Disturb of Android Phone": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Set Do Not Disturb of Android Phone"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مزاحم نشوید گوشی اندروید"
+          }
+        }
+      }
+    },
+    "Set Flashlight of Android Phone": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Set Flashlight of Android Phone"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "چراغ‌قوه‌ی گوشی اندروید"
+          }
+        }
+      }
+    },
+    "Set Mobile Data of Android Phone": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Set Mobile Data of Android Phone"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "داده‌ی موبایل گوشی اندروید"
+          }
+        }
+      }
+    },
+    "SIM": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SIM"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سیم‌کارت"
+          }
+        }
+      }
+    },
+    "SIM 1": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SIM 1"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سیم ۱"
+          }
+        }
+      }
+    },
+    "SIM 2": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SIM 2"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سیم ۲"
+          }
+        }
+      }
+    },
+    "Send ${text} to ${recipient}": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Send ${text} to ${recipient}"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ارسال ${text} به ${recipient}"
+          }
+        }
+      }
+    },
+    "Send Message": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Send Message"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ارسال پیام"
+          }
+        }
+      }
+    },
+    "Send Message on Second Line": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Send Message on Second Line"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ارسال پیام با خط دوم"
+          }
+        }
+      }
+    },
+    "Send “%@” to %@ on the second line?": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Send “%@” to %@ on the second line?"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "«%1$@» با خط دوم به %2$@ فرستاده شود؟"
+          }
+        }
+      }
+    },
+    "Sends a text with the SIM of your Android phone.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sends a text with the SIM of your Android phone."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "با سیم‌کارت گوشی اندروید پیامک می‌فرستد."
+          }
+        }
+      }
+    },
+    "Switch airplane mode on? No calls and messages come until it is off.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Switch airplane mode on? No calls and messages come until it is off."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حالت هواپیما روشن شود؟ تا وقتی خاموش نشود، تماس و پیامی نمی‌آید."
+          }
+        }
+      }
+    },
+    "Switches Do Not Disturb of your Android phone on or off.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Switches Do Not Disturb of your Android phone on or off."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "«مزاحم نشوید» گوشی اندروید را روشن یا خاموش می‌کند."
+          }
+        }
+      }
+    },
+    "Switches the flashlight of your Android phone on or off.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Switches the flashlight of your Android phone on or off."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "چراغ‌قوه‌ی گوشی اندروید را روشن یا خاموش می‌کند."
+          }
+        }
+      }
+    },
+    "Switches the mobile data of your Android phone on or off.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Switches the mobile data of your Android phone on or off."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "داده‌ی موبایل گوشی اندروید را روشن یا خاموش می‌کند."
+          }
+        }
+      }
+    },
+    "Switches the mobile network of your Android phone off or on. This iPhone stays connected to it.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Switches the mobile network of your Android phone off or on. This device stays connected to it."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "شبکه‌ی موبایل گوشی اندروید را خاموش یا روشن می‌کند. این دستگاه به آن وصل می‌ماند."
+          }
+        }
+      }
+    },
+    "The flashlight is off.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The flashlight is off."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "چراغ‌قوه خاموش است."
+          }
+        }
+      }
+    },
+    "The flashlight is on.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The flashlight is on."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "چراغ‌قوه روشن است."
+          }
+        }
+      }
+    },
+    "The helper on your Android phone isn’t running. Open the app there and start it.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The helper on your Android phone isn’t running. Open the app there and start it."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "کمک‌برنامه روی گوشی اندروید روشن نیست. برنامه را آنجا باز و روشنش کنید."
+          }
+        }
+      }
+    },
+    "The message is empty.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The message is empty."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "پیام خالی است."
+          }
+        }
+      }
+    },
+    "The message wasn’t sent. Open the conversation to try again.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The message wasn’t sent. Open the conversation to try again."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "پیام ارسال نشد. برای تلاش دوباره گفتگو را باز کنید."
+          }
+        }
+      }
+    },
+    "This SIM is not in the Android phone.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This SIM is not in the Android phone."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "این سیم‌کارت در گوشی اندروید نیست."
+          }
+        }
+      }
+    },
+    "This number can’t be called on the second line.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This number can’t be called on the second line."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "با خط دوم نمی‌شود به این شماره زنگ زد."
+          }
+        }
+      }
+    },
+    "This sender can’t be answered.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This sender can’t be answered."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "به این فرستنده نمی‌شود جواب داد."
+          }
+        }
+      }
+    },
+    "To": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "To"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "به"
+          }
+        }
+      }
+    },
+    "Turn airplane mode of the Android phone ${isOn}": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turn airplane mode of the Android phone ${isOn}"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حالت هواپیمای گوشی اندروید: ${isOn}"
+          }
+        }
+      }
+    },
+    "Turn Do Not Disturb of the Android phone ${isOn}": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turn Do Not Disturb of the Android phone ${isOn}"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "«مزاحم نشوید» گوشی اندروید: ${isOn}"
+          }
+        }
+      }
+    },
+    "Turn mobile data of the Android phone ${isOn}": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turn mobile data of the Android phone ${isOn}"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "داده‌ی موبایل گوشی اندروید: ${isOn}"
+          }
+        }
+      }
+    },
+    "Turn the flashlight of the Android phone ${isOn}": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turn the flashlight of the Android phone ${isOn}"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "چراغ‌قوه‌ی گوشی اندروید: ${isOn}"
+          }
+        }
+      }
+    },
+    "What should it say?": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What should it say?"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "متن پیام چه باشد؟"
+          }
+        }
+      }
+    },
+    "Who do you want to call?": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Who do you want to call?"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "با چه کسی تماس بگیرم؟"
+          }
+        }
+      }
+    },
+    "Who is it for?": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Who is it for?"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "برای چه کسی؟"
+          }
+        }
+      }
+    },
+    "Without a choice, the SIM of the conversation.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Without a choice, the SIM of the conversation."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اگر انتخاب نشود، سیم‌کارت همان گفتگو."
+          }
+        }
+      }
+    },
+    "Without a choice, the SIM set in the app.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Without a choice, the SIM set in the app."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اگر انتخاب نشود، سیم‌کارتی که در اپ تنظیم شده است."
+          }
+        }
+      }
+    },
+    "Your Android phone didn’t confirm the message. Check the conversation before sending it again.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your Android phone didn’t confirm the message. Check the conversation before sending it again."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "گوشی اندروید پیام را تأیید نکرد. پیش از ارسال دوباره، گفتگو را نگاه کنید."
+          }
+        }
+      }
+    },
+    "Your Android phone is sending it.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your Android phone is sending it."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "گوشی اندروید در حال ارسال آن است."
+          }
+        }
+      }
+    },
+    "Your Android phone isn’t connected, so nothing was sent.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your Android phone isn’t connected, so nothing was sent."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "گوشی اندروید وصل نیست و چیزی فرستاده نشد."
+          }
+        }
+      }
+    },
+    "%@ wrote: %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ wrote: %@"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ نوشت: %2$@"
+          }
+        }
+      }
+    },
+    "%lld found. The newest, with %@: %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld found. The newest, with %@: %@"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld پیام پیدا شد. تازه‌ترین، با %2$@: %3$@"
+          }
+        }
+      }
+    },
+    "Both SIMs notify": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Both SIMs notify"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هر دو سیم اعلان می‌دهند"
+          }
+        }
+      }
+    },
+    "Chooses which SIM may notify. Others are listed without a sound.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chooses which SIM may notify. Others are listed without a sound."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "انتخاب می‌کند کدام سیم‌کارت اعلان بدهد. بقیه بدون صدا در فهرست می‌آید."
+          }
+        }
+      }
+    },
+    "Connection": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connection"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اتصال"
+          }
+        }
+      }
+    },
+    "Connection to Android Phone": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connection to Android Phone"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اتصال به گوشی اندروید"
+          }
+        }
+      }
+    },
+    "Date": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Date"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تاریخ"
+          }
+        }
+      }
+    },
+    "Finds messages that contain a text.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Finds messages that contain a text."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "پیام‌هایی را پیدا می‌کند که متنی در آن‌هاست."
+          }
+        }
+      }
+    },
+    "Get the latest messages with ${recipient}": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Get the latest messages with ${recipient}"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "آخرین پیام‌ها با ${recipient}"
+          }
+        }
+      }
+    },
+    "Gets the latest messages with a person.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gets the latest messages with a person."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "آخرین پیام‌ها با یک نفر را می‌آورد."
+          }
+        }
+      }
+    },
+    "Internet Sharing": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Internet Sharing"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اشتراک اینترنت"
+          }
+        }
+      }
+    },
+    "Internet sharing can’t be switched on your Android phone now. Look in the app.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Internet sharing can’t be switched on your Android phone now. Look in the app."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اشتراک اینترنت گوشی اندروید الان روشن یا خاموش نمی‌شود. در برنامه نگاه کن."
+          }
+        }
+      }
+    },
+    "Internet sharing is being switched off.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Internet sharing is being switched off."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اشتراک اینترنت دارد خاموش می‌شود."
+          }
+        }
+      }
+    },
+    "Internet sharing is being switched on.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Internet sharing is being switched on."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اشتراک اینترنت دارد روشن می‌شود."
+          }
+        }
+      }
+    },
+    "Internet sharing is off.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Internet sharing is off."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اشتراک اینترنت خاموش است."
+          }
+        }
+      }
+    },
+    "Internet sharing is on.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Internet sharing is on."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اشتراک اینترنت روشن است."
+          }
+        }
+      }
+    },
+    "Latest Messages": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Latest Messages"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "آخرین پیام‌ها"
+          }
+        }
+      }
+    },
+    "Latest Messages on Second Line": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Latest Messages on Second Line"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "آخرین پیام‌های خط دوم"
+          }
+        }
+      }
+    },
+    "Nothing was found.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nothing was found."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "چیزی پیدا نشد."
+          }
+        }
+      }
+    },
+    "Notifications of the Android Phone": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notifications of the Android Phone"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اعلان‌های گوشی اندروید"
+          }
+        }
+      }
+    },
+    "Number of Messages": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Number of Messages"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعداد پیام"
+          }
+        }
+      }
+    },
+    "Only SIM 1 notifies": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only SIM 1 notifies"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "فقط سیم ۱ اعلان می‌دهد"
+          }
+        }
+      }
+    },
+    "Only SIM 2 notifies": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only SIM 2 notifies"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "فقط سیم ۲ اعلان می‌دهد"
+          }
+        }
+      }
+    },
+    "Ring Android Phone": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ring Android Phone"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "زنگ زدن به گوشی اندروید"
+          }
+        }
+      }
+    },
+    "Rings your Android phone so that you find it.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rings your Android phone so that you find it."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "گوشی اندروید را به صدا درمی‌آورد تا پیدایش کنی."
+          }
+        }
+      }
+    },
+    "SIMs That Notify": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SIMs That Notify"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سیم‌کارت‌هایی که اعلان می‌دهند"
+          }
+        }
+      }
+    },
+    "Search Messages of Second Line": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Search Messages of Second Line"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "جستجوی پیام‌های خط دوم"
+          }
+        }
+      }
+    },
+    "Search messages for ${text}": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Search messages for ${text}"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "جستجوی ${text} در پیام‌ها"
+          }
+        }
+      }
+    },
+    "Second Line": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Second Line"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "خط دوم"
+          }
+        }
+      }
+    },
+    "Sent by You": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sent by You"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "فرستاده‌ی خودت"
+          }
+        }
+      }
+    },
+    "Set Internet Sharing": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Set Internet Sharing"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "روشن و خاموش کردن اشتراک اینترنت"
+          }
+        }
+      }
+    },
+    "Stop Ringing Android Phone": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stop Ringing Android Phone"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "قطع زنگ گوشی اندروید"
+          }
+        }
+      }
+    },
+    "Switch internet sharing off?": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Switch internet sharing off?"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اشتراک اینترنت خاموش شود؟"
+          }
+        }
+      }
+    },
+    "Switch internet sharing on? It uses the mobile data of your Android phone.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Switch internet sharing on? It uses the mobile data of your Android phone."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اشتراک اینترنت روشن شود؟ از اینترنت همراه گوشی اندروید استفاده می‌کند."
+          }
+        }
+      }
+    },
+    "Switches the hotspot of your Android phone on or off.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Switches the hotspot of your Android phone on or off."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هات‌اسپات گوشی اندروید را روشن یا خاموش می‌کند."
+          }
+        }
+      }
+    },
+    "Tells whether your Android phone is connected.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tells whether your Android phone is connected."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "می‌گوید گوشی اندروید وصل است یا نه."
+          }
+        }
+      }
+    },
+    "Text": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Text"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "متن"
+          }
+        }
+      }
+    },
+    "That was too often. Try again in a while.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That was too often. Try again in a while."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "خیلی پشت سر هم بود. کمی بعد دوباره امتحان کن."
+          }
+        }
+      }
+    },
+    "The app on your Android phone can’t do this yet. Update it there.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The app on your Android phone can’t do this yet. Update it there."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "برنامه‌ی گوشی اندروید هنوز این را بلد نیست. آن‌جا به‌روزش کن."
+          }
+        }
+      }
+    },
+    "There are no messages.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "There are no messages."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "پیامی نیست."
+          }
+        }
+      }
+    },
+    "There is nothing to search for.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "There is nothing to search for."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "چیزی برای جستجو نیست."
+          }
+        }
+      }
+    },
+    "Turn internet sharing ${isOn}": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turn internet sharing ${isOn}"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اشتراک اینترنت ${isOn}"
+          }
+        }
+      }
+    },
+    "What do you want to find?": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What do you want to find?"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "دنبال چه می‌گردی؟"
+          }
+        }
+      }
+    },
+    "With whom?": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "With whom?"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "با چه کسی؟"
+          }
+        }
+      }
+    },
+    "Without a choice, both.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Without a choice, both."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بدون انتخاب، هر دو."
+          }
+        }
+      }
+    },
+    "Without notifications of the Android phone": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Without notifications of the Android phone"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بدون اعلان‌های گوشی اندروید"
+          }
+        }
+      }
+    },
+    "You wrote to %@: %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You wrote to %@: %@"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "به %1$@ نوشتی: %2$@"
+          }
+        }
+      }
+    },
+    "Your Android phone didn’t confirm it. Look in the app.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your Android phone didn’t confirm it. Look in the app."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "گوشی اندروید تأیید نکرد. در برنامه نگاه کن."
+          }
+        }
+      }
+    },
+    "Your Android phone doesn’t ring now. Try again later.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your Android phone doesn’t ring now. Try again later."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "گوشی اندروید الان زنگ نمی‌زند. بعداً دوباره امتحان کن."
+          }
+        }
+      }
+    },
+    "Your Android phone is connected over Bluetooth. Its battery has %@.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your Android phone is connected over Bluetooth. Its battery has %@."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "گوشی اندروید با بلوتوث وصل است. باتری‌اش %@ است."
+          }
+        }
+      }
+    },
+    "Your Android phone is connected over Wi-Fi. Its battery has %@.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your Android phone is connected over Wi-Fi. Its battery has %@."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "گوشی اندروید با Wi-Fi وصل است. باتری‌اش %@ است."
+          }
+        }
+      }
+    },
+    "Your Android phone is connected.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your Android phone is connected."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "گوشی اندروید وصل است."
+          }
+        }
+      }
+    },
+    "Your Android phone isn’t connected.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your Android phone isn’t connected."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "گوشی اندروید وصل نیست."
+          }
+        }
+      }
+    },
+    "Your Android phone rings.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your Android phone rings."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "گوشی اندروید دارد زنگ می‌زند."
+          }
+        }
+      }
+    },
+    "Your Android phone says it is as before. Look in the app.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your Android phone says it is as before. Look in the app."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "گوشی اندروید می‌گوید مثل قبل است. در برنامه نگاه کنید."
+          }
+        }
+      }
+    },
+    "Call Number in Text": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Call Number in Text"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تماس با شماره‌ی متن"
+          }
+        }
+      }
+    },
+    "Call a number in ${text}": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Call a number in ${text}"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تماس با شماره‌ای در ${text}"
+          }
+        }
+      }
+    },
+    "Call with Second Line": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Call with Second Line"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تماس با خط دوم"
+          }
+        }
+      }
+    },
+    "Finds the phone numbers in a text and asks before it calls one with the SIM of your Android phone.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Finds the phone numbers in a text and asks before it calls one with the SIM of your Android phone."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "شماره‌های یک متن را پیدا می‌کند و پیش از تماس با سیم‌کارت گوشی اندروید می‌پرسد."
+          }
+        }
+      }
+    },
+    "There is no phone number in this text.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "There is no phone number in this text."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "در این متن شماره تلفنی نیست."
+          }
+        }
+      }
+    },
+    "Which number, or which text with a number?": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Which number, or which text with a number?"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "کدام شماره، یا کدام متن که شماره دارد؟"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

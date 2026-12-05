@@ -1,0 +1,16 @@
+libopus, BSD-3-Clause (opus/COPYING, opus/AUTHORS)
+version: 1.6.1
+url: https://downloads.xiph.org/releases/opus/opus-1.6.1.tar.gz
+sha256: 6ffcb593207be92584df15b32466ed64bbec99109f007c82205f0194572411a1
+
+The hash is the one published on https://opus-codec.org/downloads/ and in SHA256SUMS.txt beside the release (both read on
+2026-11-23). On that day downloads.xiph.org answered 302 to ftp.osuosl.org/pub/xiph/releases/opus/opus-1.6.1.tar.gz; the
+file was fetched through that redirect and has that hash.
+
+The files of FILES are copied unchanged by ../../../vendor-opus.sh; `--check` compares them with a tarball. Left out:
+everything that a mono encoder and decoder do not link (multistream, projection, float SILK, dnn, tests, assembly).
+config.h, CMakeLists.txt, sb_opus.* and sb_opus_jni.c are ours.
+
+Fixed-point without the float API and without SIMD, as on the iPhone (protocol/swift/Sources/COpus/UPSTREAM): the sound is
+16 bit integers, and integer arithmetic gives the same bytes on both phones and on the Mac. OpusTest compares them.
+ENABLE_HARDENING: a broken invariant inside libopus ends the process instead of writing out of bounds.

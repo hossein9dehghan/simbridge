@@ -1,0 +1,1 @@
+../SimBridgeProtocolTests/TestSupport.swift

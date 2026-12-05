@@ -1,0 +1,222 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- adb over TLS to this phone's own adbd (loopback). -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- AdbSetupService keeps running while the user is in Settings. The connectedDevice type
+         needs one of several permissions; CHANGE_WIFI_MULTICAST_STATE (normal) is the one that
+         fits mDNS. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE" />
+    <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />
+    <!-- The pairing code is typed into a notification. -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <!-- Normal: whether this phone's hotspot and Wi-Fi work at the same time, and to hear that the hotspot changed. -->
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+
+    <!-- What was on comes back after a restart of the phone (boot.BootReceiver). -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <!-- Held only while the shell server is being started (ServerLink). -->
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+
+    <!-- Not granted at install. The shell server grants it after the user presses a button (P0B-06).
+         Used for one thing: to turn on Wireless debugging (WirelessDoor), if the user agreed. -->
+    <!-- Deleting calls from the iPhone. Asked for only when the user switches that on. -->
+    <uses-permission android:name="android.permission.WRITE_CALL_LOG" />
+    <uses-permission
+        android:name="android.permission.WRITE_SECURE_SETTINGS"
+        tools:ignore="ProtectedPermissions" />
+
+    <!-- The audio probe (dev.simbridge.shell) runs as the shell UID, not as this app. -->
+    <application
+        android:name=".SimBridgeApp"
+        android:allowBackup="false"
+        android:dataExtractionRules="@xml/data_extraction"
+        android:fullBackupContent="false"
+        android:enableOnBackInvokedCallback="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="SimBridge"
+        android:localeConfig="@xml/locales"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.SimBridge"
+        tools:targetApi="33">
+
+        <activity
+            android:name=".ui.LinkActivity"
+            android:exported="true"
+            android:launchMode="singleTop">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Which role this phone has; for both. -->
+        <activity
+            android:name=".role.RoleActivity"
+            android:exported="false"
+            android:label="@string/role_title" />
+
+        <!-- The second phone's screens. Opened by LinkActivity in that role only. -->
+        <activity
+            android:name=".ui.remote.RemoteActivity"
+            android:exported="false"
+            android:launchMode="singleTop"
+            android:windowSoftInputMode="adjustResize" />
+        <receiver
+            android:name=".ui.remote.notify.NoticeReceiver"
+            android:enabled="false"
+            android:exported="false" />
+        <receiver
+            android:name=".ui.remote.notify.RemoteWidget"
+            android:enabled="false"
+            android:exported="false"
+            android:label="@string/r_widget">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/remote_widget" />
+        </receiver>
+        <!-- A call of the second phone, also over the lock screen. -->
+        <activity
+            android:name=".ui.remote.CallActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:launchMode="singleTask"
+            android:taskAffinity="dev.simbridge.call"
+            android:theme="@style/Theme.SimBridge.Call" />
+        <activity
+            android:name=".ui.remote.RemotePairActivity"
+            android:exported="false"
+            android:label="@string/remote_pair"
+            android:screenOrientation="portrait"
+            tools:ignore="DiscouragedApi,LockedOrientationActivity" />
+        <!-- A service code of the carrier, run by the SIM phone after a yes. Opened from the keypad only. -->
+        <activity
+            android:name=".ui.remote.CodeActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:label="@string/r_code_title" />
+        <!-- Exported: other apps' share sheets open it, in the role "second phone" only (enabled with it). It copies only what the user shares, to offer it to the SIM phone. -->
+        <activity
+            android:name=".ui.remote.RemoteShareActivity"
+            android:enabled="false"
+            android:excludeFromRecents="true"
+            android:exported="true"
+            android:label="@string/r_files_share_label">
+            <intent-filter android:label="@string/r_files_share_label">
+                <action android:name="android.intent.action.SEND" />
+                <action android:name="android.intent.action.SEND_MULTIPLE" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="*/*" />
+            </intent-filter>
+        </activity>
+
+        <!-- Shows the pairing QR. Never recreated with the same secret: leaving it ends the pairing. -->
+        <activity
+            android:name=".ui.PairActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|navigation|uiMode|density|fontScale|locale|layoutDirection"
+            android:exported="false"
+            android:label="@string/pair_title" />
+
+        <!-- Exported: other apps' share sheets open it. It copies only what the user then sends to an iPhone with a tap. -->
+        <activity
+            android:name=".ui.SendActivity"
+            android:excludeFromRecents="true"
+            android:exported="true"
+            android:label="@string/send_label">
+            <intent-filter android:label="@string/send_label">
+                <action android:name="android.intent.action.SEND" />
+                <action android:name="android.intent.action.SEND_MULTIPLE" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="*/*" />
+            </intent-filter>
+        </activity>
+
+        <!-- Where the server's notifications lead: passes on to the call audio page of LinkActivity. -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="false"
+            android:noHistory="true"
+            android:theme="@style/Theme.SimBridge.Pass" />
+
+        <service
+            android:name=".adb.AdbSetupService"
+            android:exported="false"
+            android:foregroundServiceType="connectedDevice" />
+
+        <service
+            android:name=".server.ServerLinkService"
+            android:exported="false"
+            android:foregroundServiceType="connectedDevice" />
+
+        <!-- Not exported: both broadcasts come from the system, which reaches it all the same. Not aware of
+             direct boot: nothing of ours can be read before the first unlock. -->
+        <receiver
+            android:name=".boot.BootReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
+
+        <!-- The end of the user's timer of internet sharing. -->
+        <receiver
+            android:name=".server.SharingTimer"
+            android:exported="false" />
+
+        <!-- A setting that the iPhone changed may have to be taken back. -->
+        <receiver
+            android:name=".controls.ControlsTimer"
+            android:exported="false" />
+
+        <!-- Twice a day: whether Android will soon forget the helper's pairing. -->
+        <receiver
+            android:name=".checkup.KeyWatchReceiver"
+            android:exported="false" />
+
+        <!-- The shell server calls this. Normal apps cannot hold the permission, and the code
+             accepts only the shell UID (2000). -->
+        <provider
+            android:name=".server.ServerAttachProvider"
+            android:authorities="dev.simbridge.server"
+            android:exported="true"
+            android:grantUriPermissions="false"
+            android:permission="android.permission.INTERACT_ACROSS_USERS_FULL"
+            tools:ignore="ExportedContentProvider" />
+
+        <!-- Android 8 and 9 only: opens a received file of SimBridge's own folder for the app that shows it. Not exported. -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.oldfiles"
+            android:enabled="@bool/old_downloads"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/old_downloads" />
+        </provider>
+
+        <!-- From libraries. Nothing is exported beyond the three above, and no emoji font is asked for from anyone. -->
+        <receiver
+            android:name="androidx.profileinstaller.ProfileInstallReceiver"
+            android:exported="false"
+            tools:ignore="MissingClass"
+            tools:node="remove" />
+        <provider
+            android:name="androidx.startup.InitializationProvider"
+            android:authorities="${applicationId}.androidx-startup"
+            android:exported="false"
+            tools:ignore="MissingClass"
+            tools:node="merge">
+            <meta-data
+                android:name="androidx.emoji2.text.EmojiCompatInitializer"
+                tools:node="remove" />
+        </provider>
+    </application>
+</manifest>

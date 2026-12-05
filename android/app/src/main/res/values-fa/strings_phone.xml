@@ -1,0 +1,274 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- گوشی دوم: خود گوشی سیم‌کارت‌دار (N-53.9). -->
+<resources>
+    <!-- پرسیدن از گوشی سیم‌کارت‌دار -->
+    <string name="r_asking">در حال پرسیدن از گوشی سیم‌کارت‌دار…</string>
+    <string name="r_req_not_connected">گوشی سیم‌کارت‌دار وصل نیست. همین که برگردد پرسیده می‌شود.</string>
+    <string name="r_req_no_answer">گوشی سیم‌کارت‌دار جواب نداد. شاید با این حال انجامش داده باشد؛ کمی بعد دوباره نگاه کنید.</string>
+    <string name="r_req_not_allowed">گوشی سیم‌کارت‌دار برای این اجازه‌ای کم دارد. SimBridge آنجا در «معاینه» می‌گوید کدام.</string>
+    <string name="r_req_busy">زیادی پشت سر هم، یا کار دیگری آنجا در جریان است. کمی بعد دوباره امتحان کنید.</string>
+    <string name="r_req_failed">نشد.</string>
+
+    <!-- کنترل‌ها -->
+    <string name="r_controls">کنترل‌ها</string>
+    <string name="r_ctl_off">روی گوشی سیم‌کارت‌دار خاموش است</string>
+    <string name="r_ctl_off_text">کاربر آن گوشی تصمیم می‌گیرد که این گوشی بتواند تنظیماتش را عوض کند یا نه. در SimBridge روی گوشی سیم‌کارت‌دار: کنترل از گوشی دیگر.</string>
+    <string name="r_ctl_network">شبکه</string>
+    <string name="r_ctl_sounds">صداها</string>
+    <string name="r_ctl_phone">خود گوشی</string>
+    <string name="r_ctl_airplane">حالت هواپیما</string>
+    <string name="r_ctl_refresh">تازه کردن شبکه</string>
+    <string name="r_ctl_refresh_text">پنج ثانیه حالت هواپیما، تا گوشی دوباره دنبال شبکه‌اش بگردد.</string>
+    <string name="r_ctl_data">داده‌ی همراه</string>
+    <string name="r_ctl_data_sim">سیم‌کارت داده‌ی همراه</string>
+    <string name="r_ctl_roaming">رومینگ داده</string>
+    <string name="r_ctl_wifi">Wi‑Fi</string>
+    <string name="r_ctl_dnd">مزاحم نشوید</string>
+    <string name="r_ctl_sound_mode">زنگ</string>
+    <string name="r_ctl_ring">زنگ</string>
+    <string name="r_ctl_vibrate">لرزش</string>
+    <string name="r_ctl_silent">بی‌صدا</string>
+    <string name="r_ctl_volume">بلندی زنگ</string>
+    <string name="r_ctl_volume_value">%1$d از %2$d</string>
+    <string name="r_ctl_flashlight">چراغ‌قوه</string>
+    <string name="r_ctl_saver">صرفه‌جویی باتری</string>
+    <string name="r_ctl_location">مکان</string>
+    <string name="r_ctl_screen">خاموش کردن صفحه</string>
+    <string name="r_ctl_screen_text">از اینجا هیچ‌وقت روشن یا باز نمی‌شود.</string>
+    <string name="r_ctl_media">موسیقی و ویدیو</string>
+    <string name="r_ctl_previous">قبلی</string>
+    <string name="r_ctl_play">پخش</string>
+    <string name="r_ctl_pause">مکث</string>
+    <string name="r_ctl_next">بعدی</string>
+    <string name="r_ctl_restart">راه‌اندازی دوباره‌ی گوشی سیم‌کارت‌دار</string>
+    <string name="r_ctl_network_1">شبکه‌ی سیم‌کارت ۱</string>
+    <string name="r_ctl_network_2">شبکه‌ی سیم‌کارت ۲</string>
+    <string name="r_ctl_generation">تا %1$dG</string>
+    <string name="r_ctl_network_text">تازه‌ترین شبکه‌ای که سیم‌کارت می‌تواند به کار ببرد، و همه‌ی قدیمی‌ترها. اگر با آن شبکه‌ای پیدا نکند، گوشی سیم‌کارت‌دار خودش آن را برمی‌گرداند.</string>
+    <string name="r_ctl_working">در حال تغییر…</string>
+    <string name="r_ctl_needs_helper">به دستیار روی گوشی سیم‌کارت‌دار نیاز دارد</string>
+    <string name="r_ctl_not_there">گوشی سیم‌کارت‌دار راهی برای تغییر این ندارد</string>
+    <string name="r_ctl_in_call">نه وسط تماس</string>
+    <string name="r_ctl_not_allowed">اندروید یا سازنده‌ی گوشی اجازه نمی‌دهد</string>
+    <string name="r_ctl_needs_bluetooth">فقط وقتی اتصال از راه بلوتوث است: وگرنه با Wi‑Fi قطع می‌شد</string>
+    <string name="r_ctl_needs_usb">به اشکال‌زدایی USB روی گوشی سیم‌کارت‌دار نیاز دارد</string>
+    <string name="r_ctl_charging">نه وقتی شارژ می‌شود</string>
+    <string name="r_ctl_failed">عوض نشد</string>
+    <string name="r_ctl_undone">گوشی سیم‌کارت‌دار برگرداندش: بعد از آن خبری از این گوشی نشنید</string>
+    <string name="r_ctl_no_service">گوشی سیم‌کارت‌دار برگرداندش: سیم‌کارت با آن شبکه‌ای پیدا نکرد</string>
+    <string name="r_ctl_other">الان ممکن نیست</string>
+    <string name="r_ctl_undo">گوشی سیم‌کارت‌دار منتظر خبری از اینجاست</string>
+    <plurals name="r_ctl_undo_text">
+        <item quantity="one">اگر این گوشی دیگر به آن نرسد، تغییر را تا %d ثانیه‌ی دیگر خودش برمی‌گرداند.</item>
+        <item quantity="other">اگر این گوشی دیگر به آن نرسد، تغییر را تا %d ثانیه‌ی دیگر خودش برمی‌گرداند.</item>
+    </plurals>
+    <string name="r_ctl_text">آنچه گوشی سیم‌کارت‌دار می‌خواند نشان داده می‌شود، نه آنچه خواسته شد. هیچ چیز بدون لمس شما عوض نمی‌شود و بعد از قطع اتصال تکرار نمی‌شود.</string>
+    <string name="r_ctl_restart_question">گوشی سیم‌کارت‌دار دوباره راه‌اندازی شود؟</string>
+    <string name="r_ctl_restart_text">تا برگردد، تماس‌ها و پیام‌ها نمی‌رسند.</string>
+    <string name="r_ctl_restart_go">ادامه</string>
+    <string name="r_ctl_restart_sure">همین حالا دوباره راه‌اندازی شود؟</string>
+    <string name="r_ctl_restart_after">بعد از راه‌اندازی دوباره، گوشی سیم‌کارت‌دار باید یک بار روی خود گوشی باز شود تا دوباره در دسترس باشد، و تا یک بار به Wi‑Fi وصل نشود ممکن است تماس‌ها صدا نداشته باشند.</string>
+    <string name="r_ctl_airplane_on">گوشی سیم‌کارت‌دار در حالت هواپیماست: تماس و پیامی نمی‌رسد</string>
+    <string name="r_ctl_turn_off">خاموش کن</string>
+    <string name="r_sim_n">سیم‌کارت %1$d</string>
+
+    <!-- اشتراک اینترنت -->
+    <string name="r_share_text">گوشی سیم‌کارت‌دار اینترنت همراهش را از راه شبکه‌ی Wi‑Fi خودش یا بلوتوث به اشتراک می‌گذارد. فقط کلید از SimBridge می‌گذرد؛ خود اینترنت نه.</string>
+    <string name="r_share_hotspot">هات‌اسپات گوشی سیم‌کارت‌دار</string>
+    <string name="r_share_unsupported">گوشی سیم‌کارت‌دار هات‌اسپاتی به SimBridge نمی‌دهد. صفحه‌ی خود اندروید آنجا می‌تواند.</string>
+    <string name="r_share_needs_helper">گوشی سیم‌کارت‌دار آن را با دستیارش روشن و خاموش می‌کند، که الان وصل نیست.</string>
+    <string name="r_share_drops_wifi">روشن کردنش گوشی سیم‌کارت‌دار را از Wi‑Fi جدا می‌کند. اتصال از راه بلوتوث ادامه می‌یابد.</string>
+    <string name="r_share_not_allowed">اندروید، سازنده‌ی گوشی یا کسی که آن را مدیریت می‌کند اجازه نمی‌دهد.</string>
+    <string name="r_share_carrier">اپراتور با اشتراک موافقت نکرد یا نشد از آن پرسید. شاید طرح شما آن را ندارد.</string>
+    <string name="r_share_wifi">Wi‑Fi گوشی سیم‌کارت‌دار نتوانست هات‌اسپات را شروع کند.</string>
+    <string name="r_share_bluetooth_failed">بلوتوث گوشی سیم‌کارت‌دار خاموش است یا نتوانست اشتراک را شروع کند.</string>
+    <string name="r_share_timeout">اندروید نگفت که شد یا نه. دوباره امتحان کنید.</string>
+    <string name="r_share_undone">گوشی سیم‌کارت‌دار برگرداندش: بعد از آن خبری از این گوشی نشنید.</string>
+    <string name="r_share_other">نشد. دوباره امتحان کنید، یا صفحه‌ی خود اندروید را روی گوشی سیم‌کارت‌دار به کار ببرید.</string>
+    <string name="r_share_still_on">هنوز روشن است. شاید گوشی سیم‌کارت‌دار برای خاموش کردنش به دستیارش نیاز داشته باشد.</string>
+    <string name="r_share_unreadable_text">اندروید اجازه نمی‌دهد SimBridge آن‌ها را بخواند. در صفحه‌ی هات‌اسپات گوشی سیم‌کارت‌دار هستند.</string>
+    <string name="r_share_code_text">دوربین دستگاه دیگری با آن به شبکه وصل می‌شود. رمز در کد است.</string>
+    <string name="r_share_join">در تنظیمات Wi‑Fi این گوشی به این شبکه وصل شوید. نام و رمز اینجا نگه داشته نمی‌شوند.</string>
+    <string name="r_share_bluetooth">از راه بلوتوث</string>
+    <string name="r_share_bluetooth_switch">اشتراک از راه بلوتوث</string>
+    <string name="r_share_bluetooth_how">یک بار دو گوشی را در تنظیمات بلوتوث اندروید جفت کنید، بعد گوشی سیم‌کارت‌دار را آنجا انتخاب کنید و «دسترسی به اینترنت» را روشن کنید.</string>
+    <string name="r_share_bluetooth_named">یک بار دو گوشی را در تنظیمات بلوتوث اندروید جفت کنید، بعد «%1$s» را آنجا انتخاب کنید و «دسترسی به اینترنت» را روشن کنید.</string>
+    <string name="r_share_vpn">VPN گوشی سیم‌کارت‌دار</string>
+    <string name="r_share_vpn_not_shared">چیزی به اشتراک گذاشته نشده</string>
+    <string name="r_share_vpn_none">هیچ VPNای روشن نیست</string>
+    <string name="r_share_vpn_address">پروکسی خودکار</string>
+    <string name="r_share_vpn_off_text">کاربر آن گوشی می‌تواند در SimBridge روی گوشی سیم‌کارت‌دار، در «VPN برای دستگاه‌های دیگر»، روشنش کند. آن‌وقت آنچه این گوشی از راه هات‌اسپات می‌خواهد می‌تواند از VPN گوشی سیم‌کارت‌دار بگذرد.</string>
+    <string name="r_share_vpn_text">در تنظیمات Wi‑Fi این گوشی، در پروکسی شبکه، «خودکار» را انتخاب کنید و این نشانی را بنویسید. آنچه پروکسی را نادیده می‌گیرد بدون VPN بیرون می‌رود.</string>
+
+    <!-- زنگ زدن -->
+    <string name="r_ring">زنگ زدن گوشی سیم‌کارت‌دار</string>
+    <string name="r_ring_text">تا یک دقیقه بلند زنگ می‌زند، حتی وقتی بی‌صداست، تا پیدایش کنید. یک لمس آن را قطع می‌کند.</string>
+    <string name="r_ring_start">زنگ بزن</string>
+    <string name="r_ring_stop">قطع کن</string>
+    <string name="r_ring_ringing">در حال زنگ زدن</string>
+    <string name="r_ring_ringing_for">در حال زنگ زدن، %1$s مانده</string>
+    <string name="r_ring_found">کسی روی گوشی قطعش کرد</string>
+    <string name="r_ring_time_up">یک دقیقه زنگ زد</string>
+    <string name="r_ring_call">برای یک تماس قطع شد</string>
+    <string name="r_ring_failed">صدا شروع نشد یا قطع شد</string>
+    <string name="r_ring_busy">الان نه: تماسی در جریان است، یا زیادی زنگ زد.</string>
+    <string name="r_ring_silent">«مزاحم نشوید» یا صدای کم ممکن است نگذارد شنیده شود.</string>
+    <string name="r_ring_how">بلندی صدای هشدارش بعد از آن برمی‌گردد.</string>
+
+    <!-- معاینه -->
+    <string name="r_check_all">هر چه SimBridge روی گوشی سیم‌کارت‌دار لازم دارد هست.</string>
+    <plurals name="r_check_count">
+        <item quantity="one">%d چیز روی گوشی سیم‌کارت‌دار توجه می‌خواهد.</item>
+        <item quantity="other">%d چیز روی گوشی سیم‌کارت‌دار توجه می‌خواهد.</item>
+    </plurals>
+    <string name="r_check_fix">از اینجا چیزی درست نمی‌شود: SimBridge را روی گوشی سیم‌کارت‌دار باز کنید، «معاینه»، که راه هر کدام را دارد.</string>
+    <string name="r_check_other_thing">چیز دیگری روی گوشی سیم‌کارت‌دار</string>
+    <string name="r_check_off">خاموش است.</string>
+    <string name="r_check_not_allowed">اجازه‌ای نیست.</string>
+    <string name="r_check_partly">بعضی اجازه‌ها نیستند.</string>
+    <string name="r_check_not_available">روی این گوشی نیست.</string>
+    <string name="r_check_not_connected">وصل نیست.</string>
+    <string name="r_check_starting">در حال شروع.</string>
+    <string name="r_check_failed">نشد.</string>
+    <string name="r_check_restricted">اندروید نمی‌گذارد SimBridge در پس‌زمینه کار کند.</string>
+    <string name="r_check_may_sleep">ممکن است وقتی گوشی خواب است بایستد.</string>
+    <string name="r_check_not_paired">اشکال‌زدایی بی‌سیم SimBridge را نمی‌شناسد.</string>
+    <string name="r_check_no_wifi">Wi‑Fi نیست.</string>
+    <string name="r_check_developer">گزینه‌های برنامه‌نویس خاموش است.</string>
+    <string name="r_check_wireless">اشکال‌زدایی بی‌سیم خاموش است.</string>
+    <string name="r_check_other_wifi">شبکه‌ی Wi‑Fi دیگری است.</string>
+    <string name="r_check_expires">ممکن است اندروید به‌زودی فراموشش کند.</string>
+    <plurals name="r_check_days">
+        <item quantity="one">%d روز از آن گذشته.</item>
+        <item quantity="other">%d روز از آن گذشته.</item>
+    </plurals>
+    <string name="r_check_not_tried">بعد از اولین تماس با صدا معلوم می‌شود.</string>
+    <string name="r_check_not_confirmed">هنوز روی این مدل تأیید نشده.</string>
+    <string name="r_check_unknown">اندروید نمی‌گوید.</string>
+    <string name="r_check_switched_off">در SimBridge آنجا خاموش شده.</string>
+    <string name="r_check_old">دستیار قدیمی‌تر؛ خودش جایگزین می‌شود.</string>
+    <string name="r_check_model">مدل</string>
+    <string name="r_check_android">اندروید</string>
+    <string name="r_check_app">SimBridge</string>
+    <string name="r_check_again">دوباره نگاه کن</string>
+    <string name="r_check_test">برای آزمودن تماس: از گوشی سومی به شماره‌ی گوشی سیم‌کارت‌دار زنگ بزنید، اینجا جواب دهید، از هر دو طرف حرف بزنید، و دوباره نگاه کنید.</string>
+
+    <!-- فایل‌ها -->
+    <string name="r_files_text">عکس‌ها و فایل‌ها مستقیم بین این گوشی و گوشی سیم‌کارت‌دار می‌روند. هر کدام روی گوشی‌ای که آن را می‌گیرد پذیرفته می‌شود.</string>
+    <string name="r_files_send">فرستادن فایل</string>
+    <string name="r_files_call">وسط تماس چیزی از راه بلوتوث نمی‌رود. بعد از آن یا از راه Wi‑Fi ادامه می‌یابد.</string>
+    <string name="r_files_asking">برای شما</string>
+    <string name="r_files_from_phone">از گوشی سیم‌کارت‌دار</string>
+    <string name="r_files_accept">بپذیر</string>
+    <string name="r_files_refuse">نپذیر</string>
+    <string name="r_files_under_way">در راه</string>
+    <string name="r_files_over">تمام‌شده</string>
+    <string name="r_files_clear">پاک کردن فهرست</string>
+    <string name="r_files_where">آنچه می‌رسد در Downloads، پوشه‌ی SimBridge است. تا آن موقع تکه‌ها یک روز اینجا می‌مانند و لغو جفت شدن پاکشان می‌کند.</string>
+    <string name="r_files_where_old">در اندروید ۸ و ۹ آنچه می‌رسد در پوشه‌ی خود SimBridge است (Android، data، dev.simbridge، files، Download، SimBridge)؛ حذف SimBridge آن را هم پاک می‌کند. تا آن موقع تکه‌ها یک روز اینجا می‌مانند و لغو جفت شدن پاکشان می‌کند.</string>
+    <string name="r_files_empty">فایل خالی است.</string>
+    <string name="r_files_unreadable">فایل خوانده نشد.</string>
+    <string name="r_files_gone_here">فایل دیگر آنجا نیست.</string>
+    <string name="r_files_preparing">در حال آماده کردن…</string>
+    <string name="r_files_nothing">چیزی برای فرستادن نیست.</string>
+    <string name="r_files_pair_first">اول گوشی سیم‌کارت‌دار را جفت کنید.</string>
+    <string name="r_files_offered_there">به گوشی سیم‌کارت‌دار پیشنهاد شد. وقتی آنجا پذیرفته شود فرستاده می‌شود.</string>
+    <string name="r_files_offered">فایلی از گوشی سیم‌کارت‌دار</string>
+    <string name="r_files_arrived">فایلی رسید</string>
+    <string name="r_files_share_label">فرستادن به گوشی سیم‌کارت‌دار</string>
+    <string name="r_channel_files">فایل‌ها</string>
+
+    <!-- اعلان‌های گوشی سیم‌کارت‌دار -->
+    <string name="r_mirror">اعلان‌های گوشی سیم‌کارت‌دار</string>
+    <string name="r_mirror_text">آنچه برنامه‌های گوشی سیم‌کارت‌دار به صورت اعلان نشان می‌دهند، اینجا هم نشان داده می‌شود. فقط برای خواندن: از اینجا چیزی آنجا جواب داده یا پاک نمی‌شود.</string>
+    <string name="r_mirror_switch">اینجا نشانشان بده</string>
+    <string name="r_mirror_switch_text">تا نخواهید خاموش است، روی گوشی سیم‌کارت‌دار هم.</string>
+    <string name="r_mirror_off_text">روی گوشی سیم‌کارت‌دار هم کاربرش باید روشنش کند، «دسترسی به اعلان» اندروید را بدهد و هر برنامه را انتخاب کند.</string>
+    <string name="r_mirror_phone_off">روی گوشی سیم‌کارت‌دار خاموش است. در SimBridge آنجا: اعلان‌ها روی گوشی دیگر.</string>
+    <string name="r_mirror_phone_access">روی گوشی سیم‌کارت‌دار روشن است، ولی «دسترسی به اعلان» اندروید آنجا نیست.</string>
+    <string name="r_mirror_no_apps">هنوز هیچ برنامه‌ای روی گوشی سیم‌کارت‌دار انتخاب نشده.</string>
+    <string name="r_mirror_now">آنچه الان آنجا هست</string>
+    <string name="r_mirror_line">%1$s: %2$s</string>
+    <string name="r_mirror_hidden">پنهان: یک کد، یا اندروید پنهانش می‌کند</string>
+    <string name="r_mirror_apps">برنامه‌ها</string>
+    <string name="r_mirror_notify">اعلان بده</string>
+    <string name="r_mirror_list">فقط در فهرست</string>
+    <string name="r_mirror_hide">خاموش</string>
+    <string name="r_mirror_privacy">ممکن است پیام‌های بانک و پیام‌رسان‌ها هم میانشان باشد. فقط در حافظه نگه داشته می‌شوند و با جفت شدن می‌روند.</string>
+    <string name="r_channel_mirror">اعلان‌های گوشی سیم‌کارت‌دار</string>
+
+    <!-- پشتیبان -->
+    <string name="r_backup">پشتیبان</string>
+    <string name="r_backup_make">ساختن پشتیبان</string>
+    <string name="r_backup_passphrase">عبارت عبور</string>
+    <string name="r_backup_again">تکرار عبارت عبور</string>
+    <string name="r_backup_save">ذخیره‌ی پشتیبان…</string>
+    <string name="r_backup_saved">ذخیره شد.</string>
+    <string name="r_backup_make_text">پیام‌ها و فهرست تماس‌ها در یک فایل رمزشده، از همان نوع برنامه‌ی آیفون. عکس‌ها، مخاطبین و تنظیمات در آن نیستند. دست‌کم %1$d نویسه؛ بدون عبارت عبور هیچ‌کس نمی‌تواند بازش کند، ما هم نه.</string>
+    <string name="r_backup_import">وارد کردن پشتیبان</string>
+    <string name="r_backup_import_passphrase">عبارت عبور پشتیبان</string>
+    <string name="r_backup_choose">انتخاب فایل…</string>
+    <string name="r_backup_of">پشتیبانِ %1$s</string>
+    <string name="r_backup_holds">%1$s، %2$s</string>
+    <plurals name="r_backup_messages">
+        <item quantity="one">%d پیام</item>
+        <item quantity="other">%d پیام</item>
+    </plurals>
+    <plurals name="r_backup_calls">
+        <item quantity="one">%d تماس</item>
+        <item quantity="other">%d تماس</item>
+    </plurals>
+    <string name="r_backup_other_phone">با گوشی سیم‌کارت‌دار دیگری یا برنامه‌ی دیگری ساخته شده: شماره‌هایش به کار نمی‌روند و گروه‌ها و عکس‌ها بیرون می‌مانند.</string>
+    <string name="r_backup_restore">وارد کن</string>
+    <string name="r_backup_restored">%1$s و %2$s اضافه شد.</string>
+    <string name="r_backup_import_text">آنچه اینجاست همان‌طور می‌ماند؛ دو بار وارد کردن چیزی اضافه نمی‌کند. هیچ چیز واردشده خوانده‌نشده نیست و چیزی فرستاده نمی‌شود. لغو جفت شدن آن را هم پاک می‌کند.</string>
+    <string name="r_backup_not_ours">این پشتیبانِ SimBridge نیست.</string>
+    <string name="r_backup_too_new">نسخه‌ی تازه‌تری از SimBridge آن را ساخته.</string>
+    <string name="r_backup_cannot_open">عبارت عبور اشتباه است، یا فایل تغییر کرده.</string>
+    <string name="r_backup_damaged">فایل خراب است. چیزی وارد نشد.</string>
+    <string name="r_backup_too_large">فایل خیلی بزرگ است.</string>
+    <string name="r_backup_no_room">نوشته نشد.</string>
+    <string name="r_backup_not_now">الان نه. کمی بعد دوباره امتحان کنید.</string>
+
+    <!-- کدهای خدمات -->
+    <string name="r_code_title">کد خدمات</string>
+    <string name="r_code_ask">گوشی سیم‌کارت‌دار این کد را برای اپراتور می‌فرستد و جواب اینجا نشان داده می‌شود.</string>
+    <string name="r_code_changes">این کد %1$s را نزد اپراتور عوض می‌کند.</string>
+    <string name="r_code_forwarding">انتقال تماس</string>
+    <string name="r_code_barring">مسدود کردن تماس</string>
+    <string name="r_code_waiting">انتظار تماس</string>
+    <string name="r_code_caller_id">نمایش شماره‌ی شما</string>
+    <string name="r_code_other">یکی از خدمات سیم‌کارت</string>
+    <string name="r_code_cost">کدها ممکن است هزینه داشته باشند. یک بار فرستاده می‌شود و هیچ‌وقت خودبه‌خود تکرار نمی‌شود.</string>
+    <string name="r_code_change_yes">می‌خواهم عوضش کنم</string>
+    <string name="r_code_run">فرستادن کد</string>
+    <string name="r_code_refused">این کد از اینجا فرستاده نمی‌شود: شماره‌ی اضطراری است، PIN را عوض می‌کند، یا بعضی گوشی‌ها را پاک می‌کند.</string>
+    <string name="r_code_sending">در حال فرستادن…</string>
+    <string name="r_code_running">در انتظار اپراتور…</string>
+    <string name="r_code_wait">اپراتور تا یک دقیقه جواب می‌دهد.</string>
+    <string name="r_code_answered">اپراتور می‌گوید:</string>
+    <string name="r_code_menu">به منو نمی‌شود اینجا جواب داد. انتخابتان را به صورت کد جدا بگیرید، مثل *140*1#.</string>
+    <string name="r_code_not_run">اپراتور یا گوشی آن را اجرا نکرد.</string>
+    <string name="r_code_no_service">شبکه‌ای نیست که آن را بپذیرد.</string>
+    <string name="r_code_timeout">به موقع جوابی نیامد. شاید با این حال اجرا شده باشد.</string>
+    <string name="r_code_unknown">کسی نمی‌داند چه شد: شاید اجرا شده باشد.</string>
+    <string name="r_code_busy">الان نه: کد دیگری در جریان است، تماسی هست، یا کدها زیاد بوده‌اند.</string>
+    <string name="r_code_not_allowed">SimBridge روی گوشی سیم‌کارت‌دار اجازه‌ی تماس ندارد.</string>
+    <string name="r_code_no_sim">چنین سیم‌کارتی نیست.</string>
+
+    <!-- حریم خصوصی -->
+    <string name="r_privacy_deleting">پاک کردن</string>
+    <string name="r_privacy_delete_there">روی گوشی سیم‌کارت‌دار هم پاک شود</string>
+    <string name="r_privacy_delete_there_text">خاموش: آنچه اینجا پاک می‌کنید روی گوشی سیم‌کارت‌دار می‌ماند. روشن: می‌توانید انتخاب کنید که روی هر دو گوشی پاک شود، که برگشت ندارد.</string>
+    <string name="r_privacy_delete_allowed">گوشی سیم‌کارت‌دار اجازه می‌دهد. کاربرش می‌تواند آنجا پسش بگیرد.</string>
+    <string name="r_privacy_delete_not_allowed">گوشی سیم‌کارت‌دار الان اجازه نمی‌دهد. کاربرش می‌تواند در SimBridge آنجا، در «خواندن و پاک کردن»، روشنش کند.</string>
+    <string name="r_delete_here_switch">فقط از این گوشی پاک می‌شود؛ گوشی سیم‌کارت‌دار نسخه‌ی خودش را نگه می‌دارد. برای پاک کردن روی هر دو گوشی، در تنظیمات، حریم خصوصی روشنش کنید.</string>
+    <string name="r_kept_files">فایل‌های در راه</string>
+    <string name="r_kept_files_text">تا برسند، یا یک روز بگذرد. آنچه رسیده در Downloads و مال شماست: لغو جفت شدن به آن دست نمی‌زند.</string>
+    <string name="r_kept_files_text_old">تا برسند، یا یک روز بگذرد. آنچه رسیده در پوشه‌ی خود SimBridge است: لغو جفت شدن به آن دست نمی‌زند، حذف SimBridge پاکش می‌کند.</string>
+    <string name="r_kept_mirror">اعلان‌های گوشی سیم‌کارت‌دار</string>
+    <string name="r_kept_mirror_text">فقط در حافظه. اینکه کدام برنامه‌ها را انتخاب کردید با جفت شدن نگه داشته می‌شود.</string>
+    <string name="r_reject_texts">پاسخ به تماس‌گیرنده</string>
+    <string name="r_reject_text_hint">یک پاسخ</string>
+    <string name="r_reject_texts_text">وقتی تماسی زنگ می‌خورد، می‌توانید آن را رد کنید و یکی از این‌ها را با گوشی سیم‌کارت‌دار پیامک کنید. جای خالی نشان داده نمی‌شود.</string>
+</resources>

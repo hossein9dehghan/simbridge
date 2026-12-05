@@ -1,0 +1,29 @@
+name: Phone report
+description: Tell how SimBridge works on a phone model, even when everything works.
+labels: [phone report]
+body:
+  - type: input
+    id: sim-phone
+    attributes: {label: Phone with the SIM (maker, model, Android version), placeholder: "Samsung Galaxy A70, Android 11"}
+    validations: {required: true}
+  - type: input
+    id: other
+    attributes: {label: Other device, placeholder: "iPhone 15 Pro, iOS 26.1"}
+  - type: input
+    id: build
+    attributes: {label: SimBridge build, placeholder: "0.1.0 (15)"}
+  - type: checkboxes
+    id: works
+    attributes:
+      label: What works
+      options:
+        - label: Pairing
+        - label: Texts both ways
+        - label: Calls ring on the other device
+        - label: You hear the caller on the other device
+        - label: The caller hears you
+        - label: The SIM phone stays silent during the call
+        - label: It still works after the SIM phone restarts
+  - type: textarea
+    id: notes
+    attributes: {label: Notes}

@@ -1,0 +1,259 @@
+# XcodeGen spec for the iOS app. Regenerate the project with:
+#   cd ios && xcodegen generate
+# The generated SimBridge.xcodeproj is not committed.
+name: SimBridge
+
+options:
+  bundleIdPrefix: dev.simbridge
+  developmentLanguage: en
+  createIntermediateGroups: true
+  deploymentTarget:
+    iOS: "26.0"
+
+settings:
+  base:
+    # The product name is not final. Change the display name here only:
+    # Info.plist and the in-app copy (AppBrand.displayName) both read it.
+    APP_DISPLAY_NAME: SimBridge
+    MARKETING_VERSION: "0.1.0"
+    # Raise it with every build for a phone: iOS keeps pictures of the icon by version.
+    CURRENT_PROJECT_VERSION: "2"
+    SWIFT_VERSION: "6.0"
+    SWIFT_STRICT_CONCURRENCY: complete
+    SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor
+    SWIFT_APPROACHABLE_CONCURRENCY: "YES"
+    SWIFT_EMIT_LOC_STRINGS: "YES"
+    LOCALIZATION_PREFERS_STRING_CATALOGS: "YES"
+    STRING_CATALOG_GENERATE_SYMBOLS: "NO"
+    ENABLE_USER_SCRIPT_SANDBOXING: "YES"
+    # YES makes the app ready to be the default calling app: tel: links and the entitlement, which only a paid account
+    # gets and Apple has to allow.
+    SB_CALLING_APP: "NO"
+    SB_ENTITLEMENTS_NO: SimBridge/SimBridge.entitlements
+    SB_ENTITLEMENTS_YES: SimBridge/SimBridgeCallingApp.entitlements
+    # Off, the same scheme again: a second one that nobody has.
+    SB_CALL_SCHEME_NO: simbridge
+    SB_CALL_SCHEME_YES: tel
+    SB_CONDITIONS_NO: ""
+    SB_CONDITIONS_YES: CALLING_APP
+    DEAD_CODE_STRIPPING: "YES"
+
+packages:
+  SimBridgeProtocol:
+    path: ../protocol/swift
+
+targets:
+  SimBridge:
+    type: application
+    platform: iOS
+    deploymentTarget: "26.0"
+    sources:
+      - path: SimBridge
+    dependencies:
+      - package: SimBridgeProtocol
+        product: SimBridgeLink
+      - package: SimBridgeProtocol
+        product: SimBridgeProtocol
+      - target: SimBridgeWidgets
+      - target: SimBridgeShare
+    info:
+      path: SimBridge/Info.plist
+      properties:
+        CFBundleDisplayName: $(APP_DISPLAY_NAME)
+        CFBundleDevelopmentRegion: $(DEVELOPMENT_LANGUAGE)
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        LSRequiresIPhoneOS: true
+        UILaunchScreen:
+          UIColorName: Background
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        # Only an iPad turns, and its windows have any size.
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        UIBackgroundModes:
+          - bluetooth-central
+          # Now and then iOS lets the app check whether its Bluetooth session is still alive.
+          - fetch
+          # CallKit refuses calls of an app without it.
+          - voip
+          # The sound of a call goes on when the screen is locked or another app is opened. Only during calls.
+          - audio
+        BGTaskSchedulerPermittedIdentifiers:
+          - dev.simbridge.ios.refresh
+        # The Phone app's Recents call back through it.
+        NSUserActivityTypes:
+          - INStartCallIntent
+        # Links that ask for a call (simbridge://dial?number=…).
+        CFBundleURLTypes:
+          - CFBundleURLName: dev.simbridge.ios.call
+            CFBundleTypeRole: Viewer
+            CFBundleURLSchemes:
+              - simbridge
+              - $(SB_CALL_SCHEME_$(SB_CALLING_APP))
+        # Local ones only: no push.
+        NSSupportsLiveActivities: true
+        # What Siri may hear instead of the app's name.
+        INAlternativeAppNames:
+          - INAlternativeAppName: Second Line
+          - INAlternativeAppName: خط دوم
+        # English source strings; translations live in InfoPlist.xcstrings.
+        NSBluetoothAlwaysUsageDescription: Bluetooth connects this device to your Android phone so you can use its SIM for texts and calls.
+        NSCameraUsageDescription: The camera scans the pairing code shown on your Android phone.
+        NSMicrophoneUsageDescription: The microphone carries your voice to the other person during calls through your Android phone. It is used only during calls and nothing is recorded.
+        NSLocalNetworkUsageDescription: The local network connects this device to your Android phone when both are on the same Wi-Fi.
+        NSContactsUsageDescription: Names and pictures from this device’s contacts are shown with the calls and texts of your second line. They are read on this device only and never sent anywhere. New contacts are saved only when you add them.
+        NSPhotoLibraryAddUsageDescription: Pictures and videos that you choose are added to your photos. The app sees nothing that is there.
+        # The folder of the app in the Files app: what arrived from the Android phone.
+        UIFileSharingEnabled: true
+        LSSupportsOpeningDocumentsInPlace: true
+        NSBonjourServices:
+          - _simbridge._tcp
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.simbridge.ios
+        PRODUCT_NAME: SimBridge
+        # Both have the app group: the widgets' file. A personal team may use App Groups.
+        CODE_SIGN_ENTITLEMENTS: $(SB_ENTITLEMENTS_$(SB_CALLING_APP))
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS: $(inherited) $(SB_CONDITIONS_$(SB_CALLING_APP))
+        TARGETED_DEVICE_FAMILY: "1,2"
+        GENERATE_INFOPLIST_FILE: "NO"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS: "NO"
+        ENABLE_PREVIEWS: "YES"
+        CODE_SIGN_STYLE: Automatic
+
+  SimBridgeWidgets:
+    type: app-extension
+    platform: iOS
+    deploymentTarget: "26.0"
+    sources:
+      - path: SimBridgeWidgets
+      - path: SimBridge/LiveActivity/Shared
+      - path: SimBridge/App/AppBrand.swift
+      - path: SimBridge/DesignSystem/Theme/Palette.swift
+      - path: SimBridge/DesignSystem/Theme/BidiText.swift
+      - path: SimBridge/DesignSystem/Theme/Metrics.swift
+      - path: SimBridge/Resources/Assets.xcassets
+    dependencies:
+      - sdk: WidgetKit.framework
+      - sdk: SwiftUI.framework
+    entitlements:
+      path: SimBridgeWidgets/SimBridgeWidgets.entitlements
+      properties:
+        com.apple.security.application-groups: [group.dev.simbridge.ios]
+    info:
+      path: SimBridgeWidgets/Info.plist
+      properties:
+        CFBundleDisplayName: $(APP_DISPLAY_NAME)
+        CFBundleDevelopmentRegion: $(DEVELOPMENT_LANGUAGE)
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.simbridge.ios.widgets
+        PRODUCT_NAME: SimBridgeWidgets
+        TARGETED_DEVICE_FAMILY: "1,2"
+        GENERATE_INFOPLIST_FILE: "NO"
+        APPLICATION_EXTENSION_API_ONLY: "YES"
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS: $(inherited) WIDGET_EXTENSION
+        ASSETCATALOG_COMPILER_APPICON_NAME: ""
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS: "NO"
+        CODE_SIGN_STYLE: Automatic
+
+  SimBridgeShare:
+    type: app-extension
+    platform: iOS
+    deploymentTarget: "26.0"
+    sources:
+      - path: SimBridgeShare
+      - path: SimBridge/Files/ShareInbox.swift
+      - path: SimBridge/Files/FileRules.swift
+      - path: SimBridge/DesignSystem/Theme/Palette.swift
+      - path: SimBridge/Resources/Assets.xcassets
+    entitlements:
+      path: SimBridgeShare/SimBridgeShare.entitlements
+      properties:
+        com.apple.security.application-groups: [group.dev.simbridge.ios]
+    info:
+      path: SimBridgeShare/Info.plist
+      properties:
+        CFBundleDisplayName: $(APP_DISPLAY_NAME)
+        CFBundleDevelopmentRegion: $(DEVELOPMENT_LANGUAGE)
+        CFBundleLocalizations: [en, fa]
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.share-services
+          NSExtensionPrincipalClass: ShareViewController
+          NSExtensionAttributes:
+            NSExtensionActivationRule:
+              NSExtensionActivationSupportsFileWithMaxCount: 20
+              NSExtensionActivationSupportsImageWithMaxCount: 20
+              NSExtensionActivationSupportsMovieWithMaxCount: 20
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.simbridge.ios.share
+        PRODUCT_NAME: SimBridgeShare
+        TARGETED_DEVICE_FAMILY: "1,2"
+        GENERATE_INFOPLIST_FILE: "NO"
+        APPLICATION_EXTENSION_API_ONLY: "YES"
+        ASSETCATALOG_COMPILER_APPICON_NAME: ""
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS: "NO"
+        CODE_SIGN_STYLE: Automatic
+
+  SimBridgeTests:
+    type: bundle.unit-test
+    platform: iOS
+    deploymentTarget: "26.0"
+    sources:
+      - path: Tests/Unit
+    dependencies:
+      - target: SimBridge
+      - package: SimBridgeProtocol
+        product: SimBridgeLink
+      - package: SimBridgeProtocol
+        product: SimBridgeProtocol
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.simbridge.ios.tests
+        GENERATE_INFOPLIST_FILE: "YES"
+
+  SimBridgeUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    deploymentTarget: "26.0"
+    sources:
+      - path: Tests/UI
+    dependencies:
+      - target: SimBridge
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.simbridge.ios.uitests
+        SWIFT_DEFAULT_ACTOR_ISOLATION: nonisolated # XCTestCase is nonisolated
+        GENERATE_INFOPLIST_FILE: "YES"
+
+schemes:
+  SimBridge:
+    build:
+      targets:
+        SimBridge: all
+        SimBridgeTests: [test]
+        SimBridgeUITests: [test]
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+        - SimBridgeTests
+        - SimBridgeUITests

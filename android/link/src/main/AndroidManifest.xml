@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- The app also works over Wi-Fi alone, and its setup and calls do not need SMS. -->
+    <uses-feature android:name="android.hardware.bluetooth_le" android:required="false" />
+    <uses-feature android:name="android.hardware.telephony" android:required="false" />
+
+    <!-- Runtime: GATT server, L2CAP server, advertising. No scanning, so no location. -->
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+    <uses-permission android:name="android.permission.BLUETOOTH_ADVERTISE" />
+    <!-- The same before Android 12, granted at install. -->
+    <uses-permission android:name="android.permission.BLUETOOTH" android:maxSdkVersion="30" />
+    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" android:maxSdkVersion="30" />
+
+    <!-- TCP server and mDNS registration on the local network. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- Also satisfies the connectedDevice foreground service type when Bluetooth is not granted. -->
+    <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />
+
+    <!-- Runtime: SMS. -->
+    <uses-permission android:name="android.permission.RECEIVE_SMS" />
+    <uses-permission android:name="android.permission.READ_SMS" />
+    <uses-permission android:name="android.permission.SEND_SMS" />
+
+    <!-- Runtime: SIM list, signal, and the SIM's own number. -->
+    <uses-permission android:name="android.permission.READ_PHONE_STATE" />
+    <uses-permission android:name="android.permission.READ_PHONE_NUMBERS" />
+
+    <!-- Runtime: answer, reject and end calls; place calls; the number of an incoming call, and the call log. -->
+    <uses-permission android:name="android.permission.ANSWER_PHONE_CALLS" />
+    <uses-permission android:name="android.permission.CALL_PHONE" />
+    <uses-permission android:name="android.permission.READ_CALL_LOG" />
+
+    <!-- Runtime: names for numbers on the iPhone. -->
+    <uses-permission android:name="android.permission.READ_CONTACTS" />
+
+    <!-- Runtime, asked for separately: to save a contact that the user adds on the iPhone. -->
+    <uses-permission android:name="android.permission.WRITE_CONTACTS" />
+
+    <!-- Not a runtime permission: an app-op the shell server allows after the user pressed a button.
+         Android binds CallService only then. -->
+    <uses-permission
+        android:name="android.permission.MANAGE_ONGOING_CALLS"
+        tools:ignore="ProtectedPermissions" />
+
+    <!-- At most 30 s at a time, around an SMS, a call or Bluetooth work. -->
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <!-- Only opens Android's question; the user decides. -->
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <!-- Not granted by itself on newer Android: the user may allow exact times for scheduled messages. Without it they go out a little later. -->
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+
+    <!-- Names of the apps that the user can choose for mirrored notifications, and nothing else about them. -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
+    </queries>
+
+    <application>
+        <service
+            android:name=".LinkService"
+            android:exported="false"
+            android:foregroundServiceType="connectedDevice" />
+
+        <!-- Exported because Telecom binds it; only the system holds BIND_INCALL_SERVICE. No screen,
+             no ringing: the phone's own dialer keeps both. -->
+        <service
+            android:name=".call.CallService"
+            android:exported="true"
+            android:permission="android.permission.BIND_INCALL_SERVICE">
+            <intent-filter>
+                <action android:name="android.telecom.InCallService" />
+            </intent-filter>
+        </service>
+
+        <!-- Exported because the telephony process delivers it; only holders of BROADCAST_SMS
+             (a signature permission of the system) can send to it. -->
+        <receiver
+            android:name=".sms.SmsReceiver"
+            android:exported="true"
+            android:permission="android.permission.BROADCAST_SMS">
+            <intent-filter>
+                <action android:name="android.provider.Telephony.SMS_RECEIVED" />
+            </intent-filter>
+        </receiver>
+
+        <!-- Only the system sends it, and it may send to what is not exported. -->
+        <receiver
+            android:name=".PhoneStateReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.PHONE_STATE" />
+            </intent-filter>
+        </receiver>
+
+        <!-- Exported because Telecom binds it, if the user gave SimBridge the call screening role; only the system holds
+             BIND_SCREENING_SERVICE. -->
+        <service
+            android:name=".block.ScreeningService"
+            android:exported="true"
+            android:permission="android.permission.BIND_SCREENING_SERVICE">
+            <intent-filter>
+                <action android:name="android.telecom.CallScreeningService" />
+            </intent-filter>
+        </service>
+
+        <!-- Exported because the system binds it, if the user gave SimBridge notification access; only the system holds
+             BIND_NOTIFICATION_LISTENER_SERVICE. Reads nothing until the mirror is on and an app is chosen. -->
+        <service
+            android:name=".mirror.MirrorService"
+            android:exported="true"
+            android:label="@string/simbridge_mirror_service"
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.service.notification.default_filter_types"
+                android:value="conversations|alerting" />
+        </service>
+
+        <!-- All of these are reached only through our own PendingIntents. -->
+        <receiver
+            android:name=".files.FilesReceiver"
+            android:exported="false" />
+        <receiver
+            android:name=".scheduled.SendAlarmReceiver"
+            android:exported="false" />
+        <receiver
+            android:name=".silence.ContinueHereReceiver"
+            android:exported="false" />
+        <receiver
+            android:name=".ring.RingStopReceiver"
+            android:exported="false" />
+        <receiver
+            android:name=".sms.SmsResultReceiver"
+            android:exported="false" />
+    </application>
+</manifest>

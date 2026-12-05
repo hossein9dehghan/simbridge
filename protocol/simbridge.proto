@@ -1,0 +1,1055 @@
+// SimBridge control protocol, version 1.
+//
+// Every Envelope travels inside one encrypted record (see crypto.md).
+// Android = "phone" (owns the SIM), iPhone = "remote".
+//
+// Compatibility rules: never reuse or renumber a field; add new fields with new numbers;
+// receivers ignore fields and payload kinds they do not understand.
+
+syntax = "proto3";
+
+package simbridge.v1;
+
+option java_package = "dev.simbridge.protocol.v1";
+option java_multiple_files = true;
+option swift_prefix = "SB";
+
+message Envelope {
+  // Sender-chosen id. Responses (Ack, Error, *Page, *Result) carry the id of the request.
+  uint64 request_id = 1;
+  // Set on responses; 0 on unsolicited messages.
+  uint64 in_reply_to = 2;
+
+  oneof payload {
+    Ack ack = 10;
+    Error error = 11;
+    Ping ping = 12;
+    Pong pong = 13;
+    DeviceStatus device_status = 14;
+    SimList sim_list = 15;
+    Unpair unpair = 16;
+
+    SmsReceived sms_received = 20;
+    SendSms send_sms = 21;
+    SmsStatus sms_status = 22;
+    SmsHistoryRequest sms_history_request = 23;
+    SmsHistoryPage sms_history_page = 24;
+    MarkThreadRead mark_thread_read = 25;
+    MmsSyncRequest mms_sync_request = 26;
+    MmsPage mms_page = 27;
+
+    CallState call_state = 30;
+    AnswerCall answer_call = 31;
+    EndCall end_call = 32;
+    RejectCall reject_call = 33;
+    PlaceCall place_call = 34;
+    SetMuted set_muted = 35;
+    SendDtmf send_dtmf = 36;
+    AudioChannelInfo audio_channel_info = 37;
+    CallSnapshot call_snapshot = 38;
+    MoveCall move_call = 39;
+
+    ContactsSyncRequest contacts_sync_request = 40;
+    ContactsPage contacts_page = 41;
+    CallLogSyncRequest call_log_sync_request = 42;
+    CallLogPage call_log_page = 43;
+    SaveContact save_contact = 44;
+    ContactSaved contact_saved = 45;
+
+    SharingRequest sharing_request = 50;
+    SharingState sharing_state = 51;
+
+    RingDevice ring_device = 60;
+    RingState ring_state = 61;
+    UssdRequest ussd_request = 62;
+    UssdState ussd_state = 63;
+    CheckupRequest checkup_request = 64;
+    CheckupReport checkup_report = 65;
+
+    FileOffer file_offer = 70;
+    FileState file_state = 71;
+    FilePull file_pull = 72;
+    FileChunk file_chunk = 73;
+    FilesRequest files_request = 74;
+    FileList file_list = 75;
+
+    ScheduleSms schedule_sms = 80;
+    ScheduledRequest scheduled_request = 81;
+    ScheduledList scheduled_list = 82;
+
+    BlockRequest block_request = 85;
+    BlockState block_state = 86;
+
+    MirrorRequest mirror_request = 90;
+    MirrorState mirror_state = 91;
+    MirrorChange mirror_change = 92;
+
+    ControlRequest control_request = 95;
+    ControlState control_state = 96;
+
+    PhoneAccessRequest phone_access_request = 100;
+    PhoneAccess phone_access = 101;
+    RowsRequest rows_request = 102;
+    RowsState rows_state = 103;
+    RowsCheck rows_check = 104;
+    RowsChecked rows_checked = 105;
+    DeleteRows delete_rows = 106;
+    RowsDeleted rows_deleted = 107;
+    EditContact edit_contact = 108;
+    StarContact star_contact = 109;
+
+    HoldCall hold_call = 110;
+
+    SoundTestRequest sound_test_request = 120;
+    SoundTestState sound_test_state = 121;
+    ProblemReportRequest problem_report_request = 122;
+    ProblemReport problem_report = 123;
+
+    ElsewhereRequest elsewhere_request = 124;
+    Elsewhere elsewhere = 125;
+  }
+}
+
+// ---------------------------------------------------------------- generic
+
+message Ack {}
+
+// The sender has forgotten this peer (see transport.md).
+message Unpair {}
+
+message Error {
+  enum Code {
+    CODE_UNSPECIFIED = 0;
+    UNSUPPORTED = 1;        // payload kind not implemented by this peer
+    INVALID_ARGUMENT = 2;
+    PERMISSION_DENIED = 3;  // missing Android permission or shell server
+    NOT_FOUND = 4;
+    BUSY = 5;
+    INTERNAL = 6;
+    CONFLICT = 7;           // it was changed meanwhile (EditContact only)
+  }
+  Code code = 1;
+  // Developer-facing; never shown to users verbatim, never contains message text or numbers.
+  string detail = 2;
+}
+
+message Ping {
+  uint64 sent_at_ms = 1;
+  // I to R: from now on the session that this comes on is the active one (transport.md).
+  bool use = 2;
+}
+message Pong {
+  uint64 ping_sent_at_ms = 1;
+  // What the sender of the Pong can do beyond version 1, for this connection. R sends it in every Pong.
+  // Bit 0: sound on two ways (audio.md, "Two ways"). Bit 1: Ping.use.
+  uint32 features = 2;
+}
+
+message DeviceStatus {
+  uint32 battery_percent = 1;
+  bool charging = 2;
+  // Shell server (call audio) availability, see P0B.
+  bool call_audio_ready = 3;
+  // Empty when ready, otherwise one of: helper_off, helper_starting, no_wifi, developer_options_off, wireless_debugging_off, other_wifi,
+  // not_paired, not_connected, old_android (Android 10, which has no way). Anything else means not_connected.
+  string call_audio_unavailable_reason = 4;
+  repeated SimSignal signals = 5;
+}
+
+message SimSignal {
+  int32 subscription_id = 1;
+  uint32 level = 2;           // 0..4
+  string network_type = 3;    // "LTE", "NR", ...
+}
+
+message SimList { repeated Sim sims = 1; int32 default_sms_subscription_id = 2; int32 default_voice_subscription_id = 3; }
+
+message Sim {
+  int32 subscription_id = 1;  // Android SubscriptionInfo id; stable while the SIM stays inserted
+  uint32 slot_index = 2;
+  string display_name = 3;
+  string carrier_name = 4;
+  string number = 5;          // may be empty: many carriers do not expose it
+  uint32 color_argb = 6;
+}
+
+// ---------------------------------------------------------------- SMS
+
+message SmsMessage {
+  int64 id = 1;               // Android content://sms _id
+  int64 thread_id = 2;
+  string address = 3;         // E.164 when available, otherwise as delivered
+  string body = 4;
+  uint64 date_ms = 5;
+  enum Box { BOX_UNSPECIFIED = 0; INBOX = 1; SENT = 2; OUTBOX = 3; FAILED = 4; QUEUED = 5; }
+  Box box = 6;
+  bool read = 7;
+  int32 subscription_id = 8;
+}
+
+message SmsReceived { SmsMessage message = 1; }
+
+message SendSms {
+  string address = 1;
+  string body = 2;
+  int32 subscription_id = 3;  // 0 = default SMS SIM
+  // Remote-generated id so the outgoing bubble can be matched to SmsStatus before Android assigns one.
+  string client_message_id = 4;
+}
+
+message SmsStatus {
+  string client_message_id = 1;
+  int64 message_id = 2;
+  enum State { STATE_UNSPECIFIED = 0; QUEUED = 1; SENT = 2; DELIVERED = 3; FAILED = 4; }
+  State state = 3;
+  int32 error_code = 4;       // SmsManager result code when FAILED
+}
+
+message SmsHistoryRequest {
+  int64 thread_id = 1;        // 0 = all threads
+  // 0 = newest. Pages never split messages with equal dates, so a page may exceed `limit`.
+  uint64 before_date_ms = 2;
+  uint32 limit = 3;
+}
+
+message SmsHistoryPage {
+  repeated SmsMessage messages = 1;
+  bool has_more = 2;
+}
+
+// I to R: the user has read it there; see rows.md. Answered with Ack or Error.
+message MarkThreadRead {
+  int64 thread_id = 1;
+  // What I has shown: received messages up to the newest one of them. Marked is what is neither newer nor of a larger id. At least one of the two.
+  RowRef sms = 2;
+  RowRef mms = 3;
+}
+
+// ---------------------------------------------------------------- MMS, receiving only (see mms.md)
+
+message MmsSyncRequest {
+  uint64 since_date_ms = 1;   // inclusive; 0 = no bound
+  uint64 before_date_ms = 2;  // exclusive; 0 = the newest
+  uint32 limit = 3;           // 0 = 50, at most 200
+}
+
+message MmsMessage {
+  int64 id = 1;               // Android content://mms _id: not the numbers of content://sms
+  int64 thread_id = 2;        // the same numbers as in SmsMessage
+  uint64 date_ms = 3;         // whole seconds
+  SmsMessage.Box box = 4;     // INBOX, SENT, OUTBOX or FAILED
+  bool read = 5;
+  int32 subscription_id = 6;
+  string from = 7;            // empty when sent from the phone
+  // The other recipients, without this phone's own number as far as R knows it.
+  repeated string to = 8;
+  bool group = 9;             // more than one other person takes part
+  string subject = 10;        // at most 200 characters
+  string text = 11;           // of all text parts, at most 4000 characters
+  bool text_cut = 12;         // there is more: pull the text part
+  repeated MmsPart parts = 13;  // at most 30, without the layout (SMIL)
+  // Only its notice is on the phone: the messaging app there has not fetched it (yet). No text, no parts.
+  bool not_downloaded = 14;
+}
+
+message MmsPart {
+  int64 id = 1;               // for FilePull
+  string content_type = 2;    // "image/jpeg"
+  uint64 size = 3;            // bytes; 0 = unknown
+  string name = 4;            // may be empty
+  bool thumbnail = 5;         // FilePull.thumbnail works
+}
+
+// The reply to a MmsSyncRequest, newest first; also unsolicited, then it needs an Ack.
+message MmsPage { repeated MmsMessage messages = 1; bool has_more = 2; }
+
+// ---------------------------------------------------------------- calls
+
+message CallState {
+  string call_id = 1;         // phone-generated, stable for the lifetime of one call
+  enum State {
+    STATE_UNSPECIFIED = 0;
+    RINGING = 1;              // incoming, not answered
+    DIALING = 2;              // outgoing, not connected
+    ACTIVE = 3;
+    HOLDING = 4;
+    ENDED = 5;
+  }
+  State state = 2;
+  string address = 3;
+  int32 subscription_id = 4;
+  bool incoming = 5;
+  uint64 connected_at_ms = 6;
+  enum EndReason {
+    END_REASON_UNSPECIFIED = 0;
+    LOCAL = 1;
+    REMOTE = 2;
+    REJECTED = 3;
+    MISSED = 4;
+    FAILED = 5;
+    ANSWERED_ELSEWHERE = 6;   // answered on the Android phone itself
+  }
+  EndReason end_reason = 7;
+  string client_call_id = 8;  // of the PlaceCall that started it, otherwise empty
+  uint64 sequence = 9;        // per call, from 1; see calls.md
+  bool on_phone = 10;         // MoveCall gave it to the Android phone: its sound is not for the remote
+  enum Hold {
+    HOLD_UNSPECIFIED = 0;     // the phone does not know holding
+    HOLD_NOT_AVAILABLE = 1;   // needs full call control on the phone
+    HOLD_NOT_NOW = 2;         // this network, this state or another call does not allow it
+    HOLD_READY = 3;
+  }
+  // What holding can do for this call in its state: an ACTIVE one can be held, a HOLDING one taken back, and a RINGING one
+  // answered while the call in progress is put on hold. See calls.md.
+  Hold hold = 11;
+  // Which paired device has the call: R tells each device on its own sessions (several.md).
+  enum Owner {
+    OWNER_UNSPECIFIED = 0;    // an R that does not know owners
+    OWNER_NONE = 1;           // no paired device has it: it rings, or it is on the Android phone
+    OWNER_YOU = 2;            // the device that this session belongs to
+    OWNER_OTHER = 3;          // another paired device
+  }
+  Owner owner = 12;
+}
+
+// Every live call. Sent first on each new control session, also when empty.
+message CallSnapshot { repeated CallState calls = 1; }
+
+message AnswerCall {
+  string call_id = 1;
+  bool hold_others = 2;       // the call in progress is put on hold; see calls.md
+}
+// I to R: puts a call on hold, or takes it back, which puts the one that talks on hold. Answered with Ack or Error; see calls.md.
+message HoldCall { string call_id = 1; bool held = 2; }
+message EndCall { string call_id = 1; }
+message RejectCall {
+  string call_id = 1;
+  // Both or neither: after the call was rejected, `message` goes to its caller as an SMS, like SendSms with this id. See calls.md.
+  string message = 2;
+  string client_message_id = 3;
+}
+
+message PlaceCall {
+  string address = 1;
+  int32 subscription_id = 2;  // 0 = default voice SIM
+  string client_call_id = 3;  // CallKit UUID; echoed back so the remote can match the CallState
+}
+
+message SetMuted { string call_id = 1; bool muted = 2; }
+message SendDtmf { string call_id = 1; string digits = 2; }
+
+// I to R: where the user goes on with a live call; see calls.md. Answered with Ack or Error.
+message MoveCall {
+  enum Target { TARGET_UNSPECIFIED = 0; PHONE = 1; REMOTE = 2; }
+  string call_id = 1;
+  Target target = 2;
+}
+
+// Tells the remote where to open the audio L2CAP channel and which codec to use.
+message AudioChannelInfo {
+  uint32 l2cap_psm = 1;
+  uint32 sample_rate = 2;     // 16000
+  uint32 frame_ms = 3;        // 20
+  uint32 bitrate = 4;
+}
+
+// ---------------------------------------------------------------- contacts and call log
+
+message ContactsSyncRequest {
+  // Opaque token from the previous ContactsPage; empty = full sync.
+  string since_token = 1;
+}
+
+message Contact {
+  string lookup_key = 1;      // Android ContactsContract lookup key
+  string display_name = 2;
+  repeated PhoneNumber numbers = 3;
+  bytes thumbnail_jpeg = 4;   // small (<= 96px); full photos are not synced
+  bool deleted = 5;           // tombstone in incremental syncs
+  bool starred = 6;
+  repeated EmailAddress emails = 7;
+  // Opaque: of the name, the numbers and the e-mails; for EditContact. Empty: cannot be edited.
+  string version = 8;
+}
+
+message PhoneNumber {
+  string number = 1;
+  string normalized = 2;      // E.164 when known
+  string label = 3;
+  // R to I: what EditContact needs. I to R in EditContact: as it came, 0 for a new one.
+  int64 id = 4;
+  string kind = 5;            // R to I: "mobile", "home", "work", "main" or "other"; empty for any other kind, which `label` says in words
+}
+
+message EmailAddress {
+  string address = 1;
+  string label = 2;           // as in PhoneNumber
+  int64 id = 3;
+  string kind = 4;            // "home", "work", "mobile" or "other"
+}
+
+message ContactsPage {
+  repeated Contact contacts = 1;
+  bool has_more = 2;
+  string next_token = 3;      // store after the last page; send as since_token next time
+}
+
+// I to R: a new contact, or more numbers for one that exists. Answered with ContactSaved or Error; see sync.md.
+message SaveContact {
+  // Remote-generated and the same in every repeat: 1 to 64 of A-Z a-z 0-9 - _.
+  string client_id = 1;
+  string lookup_key = 2;      // empty = a new contact; otherwise the one that gets `numbers`
+  string display_name = 3;    // ignored when lookup_key is set
+  repeated PhoneNumber numbers = 4;  // `normalized` is ignored; `label`: see sync.md
+}
+
+message ContactSaved {
+  string lookup_key = 1;
+}
+
+// I to R: how an existing contact should be. Answered with ContactSaved or Error; see sync.md.
+message EditContact {
+  string client_id = 1;       // as in SaveContact
+  string lookup_key = 2;
+  string version = 3;         // of what the user changed; CONFLICT when it is another one now
+  string display_name = 4;
+  repeated PhoneNumber numbers = 5;   // all of them; `normalized` and `kind` are ignored
+  repeated EmailAddress emails = 6;   // all of them; `kind` is ignored
+}
+
+// I to R: one of the favourites, or not any more. Answered with ContactSaved or Error.
+message StarContact {
+  string lookup_key = 1;
+  bool starred = 2;
+}
+
+message CallLogSyncRequest { uint64 since_date_ms = 1; uint32 limit = 2; }
+
+message CallLogEntry {
+  int64 id = 1;
+  string address = 2;
+  uint64 date_ms = 3;
+  uint32 duration_s = 4;
+  enum Type { TYPE_UNSPECIFIED = 0; INCOMING = 1; OUTGOING = 2; MISSED = 3; REJECTED = 4; BLOCKED = 5; }
+  Type type = 5;
+  int32 subscription_id = 6;
+}
+
+message CallLogPage { repeated CallLogEntry entries = 1; bool has_more = 2; }
+
+// ---------------------------------------------------------------- internet sharing (see sharing.md)
+
+message SharingRequest {
+  // The last two are for Bluetooth; I sends them only to an R that told `bluetooth`.
+  enum Action { ACTION_UNSPECIFIED = 0; GET = 1; ON = 2; OFF = 3; BLUETOOTH_ON = 4; BLUETOOTH_OFF = 5; }
+  Action action = 1;
+}
+
+// The reply to every SharingRequest; afterwards also unsolicited. Never needs an Ack.
+message SharingState {
+  enum State {
+    STATE_UNSPECIFIED = 0;
+    OFF = 1;
+    STARTING = 2;
+    ON = 3;
+    STOPPING = 4;
+    FAILED = 5;               // the last ON did not work; see `failure`. Sharing is off
+    UNSUPPORTED = 6;          // this phone cannot share over Wi-Fi
+    NEEDS_SERVER = 7;         // the shell server is not connected, so it cannot be switched from here
+  }
+  State state = 1;
+
+  enum Failure {
+    FAILURE_UNSPECIFIED = 0;
+    NOT_ALLOWED = 1;          // Android, the phone's maker or its administrator refuses
+    CARRIER = 2;              // the carrier does not allow it, or could not be asked
+    WIFI = 3;                 // the Wi-Fi part did not start
+    TIMEOUT = 4;              // Android did not say whether it worked
+    OTHER = 5;
+    BLUETOOTH = 6;            // `bluetooth` only: it is off, or that part did not start
+    UNDONE = 7;               // `bluetooth` only: R took it back, because no iPhone was there after it
+  }
+  Failure failure = 2;
+  int32 failure_code = 3;     // Android's number, developer-facing; 0 = none
+
+  // Empty when Android does not let us read them (`network_unknown`), or for an open network.
+  string ssid = 4;
+  string passphrase = 5;
+  bool network_unknown = 6;
+  enum Security { SECURITY_UNSPECIFIED = 0; OPEN = 1; WPA2 = 2; WPA2_WPA3 = 3; WPA3 = 4; }
+  Security security = 7;
+  enum Band { BAND_UNSPECIFIED = 0; GHZ_2 = 1; GHZ_5 = 2; GHZ_6 = 3; GHZ_60 = 4; }
+  Band band = 8;              // in use; unspecified while off or unknown
+
+  bool clients_known = 9;
+  uint32 clients = 10;        // devices connected to the hotspot, this iPhone among them
+
+  enum Internet { INTERNET_UNSPECIFIED = 0; NO_INTERNET = 1; MOBILE = 2; OTHER_NETWORK = 3; }
+  Internet internet = 11;     // what the Android phone itself is online through
+
+  uint32 ends_in_s = 12;      // the timer the user set on the Android phone; 0 = none
+  bool may_drop_wifi = 13;    // turning it on takes the Android phone off its Wi-Fi
+
+  BluetoothSharing bluetooth = 14;  // absent: R does not know it
+  VpnSharing vpn = 15;              // absent: R does not know it
+}
+
+// The same over Bluetooth (PAN), next to the hotspot.
+message BluetoothSharing {
+  SharingState.State state = 1;     // as of the hotspot
+  SharingState.Failure failure = 2;
+  int32 failure_code = 3;
+  bool clients_known = 4;
+  uint32 clients = 5;
+  uint32 ends_in_s = 6;
+  uint32 undo_in_s = 7;             // R takes it back then, unless an iPhone asks (GET)
+  string name = 8;                  // of the phone, as other devices see it over Bluetooth; empty: not known
+}
+
+// The VPN of the Android phone for the devices that share its internet, through a proxy (sharing.md, "VPN").
+message VpnSharing {
+  enum State {
+    STATE_UNSPECIFIED = 0;
+    NOT_ALLOWED = 1;                // the user of the Android phone has not switched it on
+    NOT_SHARED = 2;                 // allowed; but nothing is shared now, or the link is off
+    NO_VPN = 3;                     // shared, but no VPN that carries SimBridge is on: nothing is let through
+    ON = 4;
+    FAILED = 5;                     // the proxy could not be started
+  }
+  State state = 1;
+  // NO_VPN and ON. Each is empty where nothing is shared.
+  string pac_url = 2;               // for the devices on the hotspot
+  string bluetooth_pac_url = 3;     // for those over Bluetooth
+}
+
+// ---------------------------------------------------------------- the phone itself (see device.md)
+
+// I to R: make the phone heard, so that it can be found.
+message RingDevice {
+  enum Action { ACTION_UNSPECIFIED = 0; GET = 1; START = 2; STOP = 3; }
+  Action action = 1;
+}
+
+// The reply to every RingDevice; afterwards also unsolicited. Never needs an Ack.
+message RingState {
+  bool ringing = 1;
+  uint32 ends_in_s = 2;       // while ringing
+  enum Ended {
+    ENDED_UNSPECIFIED = 0;    // it has not rung, or that was long ago
+    BY_REMOTE = 1;            // an iPhone stopped it
+    ON_PHONE = 2;             // somebody has the phone in the hand
+    TIME_UP = 3;
+    CALL = 4;                 // a phone call came
+    FAILED = 5;               // the sound did not start, or stopped
+  }
+  Ended ended = 3;            // how the last ringing ended; unspecified while ringing
+  bool may_be_silent = 4;     // "Do not disturb" or a volume that could not be raised may keep it from being heard
+}
+
+// I to R: a service code of the carrier. Answered with UssdState or Error.
+message UssdRequest {
+  enum Action { ACTION_UNSPECIFIED = 0; RUN = 1; GET = 2; }
+  Action action = 1;          // GET asks what became of `client_id` and never runs anything
+  string client_id = 2;       // remote-generated, one per RUN: 1 to 64 of A-Z a-z 0-9 - _
+  string code = 3;            // RUN only: * # and digits
+  int32 subscription_id = 4;  // RUN only: 0 = default voice SIM
+  // RUN only: the user was told that this code changes a service of the SIM (call forwarding, barring, ...) and wants it.
+  bool changes_service = 5;
+}
+
+// Never needs an Ack.
+message UssdState {
+  string client_id = 1;
+  enum State { STATE_UNSPECIFIED = 0; RUNNING = 1; ANSWERED = 2; FAILED = 3; }
+  State state = 2;
+  string text = 3;            // ANSWERED: what the carrier says, at most 2000 characters. Personal: never logged
+  enum Failure {
+    FAILURE_UNSPECIFIED = 0;
+    REFUSED = 1;              // the carrier or the phone did not run it
+    NO_SERVICE = 2;           // no network that could take it
+    TIMEOUT = 3;              // no answer in time; it may have been run all the same
+    CHANGES_SERVICE = 4;      // not run: it needs `changes_service`
+  }
+  Failure failure = 4;
+}
+
+message CheckupRequest {}
+
+// The reply to a CheckupRequest; afterwards also unsolicited, whole. Never needs an Ack. Holds nothing personal.
+message CheckupReport {
+  repeated CheckupItem items = 1;   // in the order in which they are worth fixing
+  string manufacturer = 2;
+  string model = 3;
+  string android_release = 4;
+  uint32 android_sdk = 5;
+  string app_version = 6;
+}
+
+message CheckupItem {
+  enum Check {
+    CHECK_UNSPECIFIED = 0;
+    LINK = 1;                 // SimBridge's connection is switched on
+    BLUETOOTH = 2;
+    WIFI = 3;
+    BATTERY = 4;              // may SimBridge run while the phone sleeps
+    SIM = 5;
+    PERMISSION_BLUETOOTH = 10;
+    PERMISSION_SMS = 11;
+    PERMISSION_PHONE = 12;    // SIMs and the state of calls
+    PERMISSION_CALLS = 13;    // answer, end and place calls
+    PERMISSION_CALL_LOG = 14;
+    PERMISSION_CONTACTS = 15;
+    PERMISSION_SAVE_CONTACTS = 16;
+    PERMISSION_NOTIFICATIONS = 17;
+    CALL_CONTROL = 18;        // full call control (MANAGE_ONGOING_CALLS)
+    HELPER = 30;              // the shell server
+    WIRELESS_DEBUGGING = 31;
+    HELPER_RETURNS = 32;      // comes back by itself after a restart of the phone
+    HELPER_KEY = 33;          // the pairing with Wireless debugging, which Android may forget; `value` = days
+    CALL_CAPTURE = 40;        // how the other party is heard
+    CALL_INJECTION = 41;      // how the iPhone's voice gets into the call
+    CALL_SILENCE = 42;        // how this phone is kept silent meanwhile
+  }
+  enum Severity {
+    SEVERITY_UNSPECIFIED = 0;
+    OK = 1;
+    NOTE = 2;                 // nothing is broken; something optional is missing, or it cannot be known
+    WARNING = 3;              // works, not reliably or not for long
+    PROBLEM = 4;              // something the user wants does not work
+  }
+  enum Reason {
+    REASON_UNSPECIFIED = 0;
+    OFF = 1;                  // switched off by the user
+    NOT_ALLOWED = 2;          // a permission or an agreement is missing
+    PARTLY_ALLOWED = 3;       // some of its permissions are missing
+    NOT_AVAILABLE = 4;        // this phone does not have it, or it cannot work on it
+    NOT_CONNECTED = 5;
+    STARTING = 6;
+    FAILED = 7;
+    RESTRICTED = 8;           // Android does not let SimBridge run in the background
+    MAY_SLEEP = 9;            // not exempt from battery optimisation
+    NOT_PAIRED = 10;          // Wireless debugging does not know SimBridge (any more)
+    NO_WIFI = 11;
+    DEVELOPER_OPTIONS_OFF = 12;
+    WIRELESS_DEBUGGING_OFF = 13;
+    OTHER_WIFI = 14;          // a Wi-Fi network in which Wireless debugging is not allowed yet
+    EXPIRES_SOON = 15;        // `value` = days since it was made, Android may forget it after 7
+    NOT_TRIED = 16;           // known only after the first call with sound
+    NOT_CONFIRMED = 17;       // works, but nobody has confirmed the way on this model
+    UNKNOWN = 18;             // Android does not say
+    SWITCHED_OFF_HERE = 19;   // the user switched this part off in SimBridge
+    OLD_VERSION = 20;         // HELPER: it works, but is of another version of SimBridge, until it can be replaced
+  }
+  Check check = 1;
+  Severity severity = 2;
+  Reason reason = 3;          // unspecified when OK
+  // HELPER_KEY: days, rounded down. CALL_CAPTURE, CALL_INJECTION: the number of the method, developer-facing. Otherwise 0.
+  uint32 value = 4;
+}
+
+// ---------------------------------------------------------------- controls of the phone (see controls.md)
+
+// I to R: the settings of the phone, and changing one of them. Answered with ControlState or Error.
+message ControlRequest {
+  enum Action { ACTION_UNSPECIFIED = 0; GET = 1; SET = 2; }
+  Action action = 1;
+  ControlItem.Control control = 2;  // SET only
+  int32 value = 3;                  // SET only; see `Control`, for NETWORK_MODE one of `options`
+  string client_id = 4;             // SET of RESTART only, remote-generated, one per touch: 1 to 64 of A-Z a-z 0-9 - _
+}
+
+// The reply to every ControlRequest; afterwards also unsolicited, whole. Never needs an Ack. Holds nothing personal.
+message ControlState {
+  bool allowed = 1;                 // the user of the Android phone lets the iPhone change settings. False: `items` is empty
+  repeated ControlItem items = 2;   // every control that R knows
+  ControlItem.Reason refused = 3;   // reply to a SET only: why it was not begun
+}
+
+message ControlItem {
+  // Switches: 0 = off, 1 = on.
+  enum Control {
+    CONTROL_UNSPECIFIED = 0;
+    AIRPLANE_MODE = 1;
+    REFRESH_NETWORK = 2;            // SET of any value: airplane mode for a moment. No value
+    MOBILE_DATA = 3;
+    DATA_SIM = 4;                   // the subscription_id that is used for data
+    DATA_ROAMING = 5;               // of the SIM that is used for data
+    WIFI = 6;
+    DO_NOT_DISTURB = 7;
+    SOUND_MODE = 8;                 // 0 = silent, 1 = vibrate, 2 = sound
+    RING_VOLUME = 9;                // SET: 1 to `most`; read also 0
+    FLASHLIGHT = 10;
+    BATTERY_SAVER = 11;
+    LOCATION = 12;
+    SCREEN = 13;                    // SET: only 0. It is never switched on or unlocked
+    MEDIA = 14;                     // SET: 1 = play or pause, 2 = next, 3 = previous. Read: 1 = something plays
+    RESTART = 15;                   // SET: only 1. No value
+    // The newest mobile network that a SIM may use: 2 to 5 = 2G to 5G, and everything older too. Read also 0 = another choice, made on the phone.
+    NETWORK_MODE_1 = 16;            // of the SIM with slot_index 0
+    NETWORK_MODE_2 = 17;            // of the SIM with slot_index 1
+  }
+  enum Reason {
+    REASON_UNSPECIFIED = 0;
+    NEEDS_HELPER = 1;               // the shell server is not connected
+    NOT_ON_THIS_PHONE = 2;          // this phone does not have it, or has no way to switch it
+    IN_A_CALL = 3;                  // not while a call rings, is dialled or goes on
+    NOT_ALLOWED = 4;                // Android, the phone's maker or its administrator refuses
+    NEEDS_BLUETOOTH = 5;            // WIFI off: only from a session over Bluetooth
+    NEEDS_USB_DEBUGGING = 6;        // WIFI off: without it the shell server would end with Wi-Fi
+    CHARGING = 7;                   // BATTERY_SAVER: not while it charges
+    FAILED = 8;                     // asked for, and reading it back says otherwise
+    UNDONE = 9;                     // R took it back, because no iPhone was there after it
+    NO_SERVICE = 10;                // NETWORK_MODE: R took it back, because the SIM found no network with it
+  }
+  Control control = 1;
+  Reason reason = 2;                // why it cannot be changed now; unspecified: it can
+  bool known = 3;                   // `value` was read from Android
+  int32 value = 4;
+  int32 most = 5;                   // RING_VOLUME: the loudest
+  bool working = 6;                 // a SET of it is under way; `value` is still what was read last
+  Reason failed = 7;                // how the last SET ended, if not well: for a minute, or until the next one
+  uint32 undo_in_s = 8;             // R takes it back then, unless an iPhone asks (GET)
+  repeated int32 options = 9;       // NETWORK_MODE: what can be chosen on this phone, the newest first
+}
+
+// ---------------------------------------------------------------- the sound of calls on this model, and problem reports (see device.md)
+
+// I to R: the test of a call's sound. Answered with SoundTestState or Error.
+message SoundTestRequest {
+  enum Action {
+    ACTION_UNSPECIFIED = 0;
+    GET = 1;
+    START = 2;
+    STOP = 3;
+    LISTENED = 4;             // what the user heard from the Android phone in `step`
+  }
+  Action action = 1;
+  SoundTestState.Step step = 2;   // LISTENED only: HEADSET or MUTE
+  bool silent = 3;                // LISTENED only
+}
+
+// The reply to every SoundTestRequest; never unsolicited. Holds nothing personal.
+message SoundTestState {
+  enum Step {
+    STEP_UNSPECIFIED = 0;
+    PLAIN = 1;                // the call as it is
+    HEADSET = 2;              // silenced as with a headset
+    MUTE = 3;                 // silenced by muting
+    MICROPHONE = 4;           // its microphone as well
+  }
+  enum Phase {
+    PHASE_UNSPECIFIED = 0;
+    NOT_STARTED = 1;
+    RUNNING = 2;
+    DONE = 3;
+    STOPPED = 4;
+    CALL_ENDED = 5;
+  }
+  enum Outcome {
+    OUTCOME_UNSPECIFIED = 0;
+    WORKS = 1;
+    REFUSED = 2;              // the phone does not take it
+    NO_SOUND = 3;             // the other party was not heard any more
+    NO_VOICE = 4;             // I's voice went no further
+    FOUGHT = 5;               // the phone undid it again and again
+    UNCLEAR = 6;              // not enough was said
+  }
+  enum Unavailable {
+    UNAVAILABLE_UNSPECIFIED = 0;
+    NEEDS_HELPER = 1;         // the shell server is not connected, or is of an older version
+    NO_CALL = 2;              // no call with sound is on I
+    SWITCHED_OFF = 3;         // the user of the Android phone does not want it silent in calls
+  }
+  message Result {
+    Step step = 1;
+    Outcome outcome = 2;
+  }
+  Phase phase = 1;
+  Step step = 2;              // RUNNING only; unspecified between two steps
+  uint32 left_s = 3;          // RUNNING only
+  repeated Result results = 4;    // in the order of the test, also of one that did not end well
+  Unavailable unavailable = 5;    // why none can be started now; unspecified: it can
+  bool plays_too = 6;         // nothing that was tried silences this phone in calls, and nothing is left to try
+  bool confirmed = 7;         // people have listened to this model; the test changes nothing that is known of it
+}
+
+// I to R: the Android phone's part of a problem report. Answered with ProblemReport or Error.
+message ProblemReportRequest {}
+
+message ProblemReport {
+  bool allowed = 1;           // the user of the Android phone lets I include it. False: `text` is empty
+  string text = 2;            // at most 12000 bytes, as R shows it to its own user. I shows it whole before it is shared
+}
+
+// ---------------------------------------------------------------- files between the phones (see files.md)
+
+// The sender of a file offers it. From I: answered with FileState or Error, and repeated on a new session until the state is final.
+// From R: only to an I that sent FilesRequest on that session; never needs an Ack.
+message FileOffer {
+  string transfer_id = 1;     // sender-generated: 1 to 64 of A-Z a-z 0-9 - _
+  string name = 2;            // file name without any directory, at most 120 characters
+  string content_type = 3;    // "" = unknown
+  uint64 size = 4;            // bytes, at least 1
+  bytes sha256 = 5;           // 32 bytes, of the whole file
+}
+
+// Where a transfer stands. From the receiver to the sender after an offer, and from either side when it ends. Never needs an Ack.
+message FileState {
+  string transfer_id = 1;
+  enum State {
+    STATE_UNSPECIFIED = 0;
+    ASKING = 1;               // the receiving phone's user has not answered yet
+    WAITING_FOR_WIFI = 2;     // accepted, but too large for Bluetooth
+    RUNNING = 3;
+    DONE = 4;                 // received whole, checked and stored
+    REFUSED = 5;              // the receiving phone's user said no
+    CANCELLED = 6;            // by either user
+    FAILED = 7;
+    EXPIRED = 8;              // nobody answered, or nothing moved for too long
+  }
+  State state = 2;
+  uint64 received = 3;        // bytes the receiver has
+  enum Failure {
+    FAILURE_UNSPECIFIED = 0;
+    TOO_LARGE = 1;
+    NO_SPACE = 2;
+    DAMAGED = 3;              // the hash does not match
+    SOURCE_GONE = 4;          // the sender no longer has it
+    STORAGE = 5;              // it could not be written
+    TOO_MANY = 6;
+  }
+  Failure failure = 4;
+}
+
+// The receiver asks for bytes; the sender never sends any unasked. Answered with FileChunk or Error.
+message FilePull {
+  // Exactly one of these three.
+  string transfer_id = 1;
+  int64 mms_part_id = 2;      // only I to R
+  string app_id = 3;          // only I to R: the icon of a MirroredNotification
+  uint64 offset = 4;
+  uint32 length = 5;          // at most 64 KiB, on GATT 4 KiB
+  bool thumbnail = 6;         // mms_part_id only: a small JPEG instead, whole in one FileChunk
+}
+
+message FileChunk {
+  uint64 offset = 1;
+  bytes data = 2;             // may be shorter than asked for; empty only at the end
+  uint64 total = 3;           // size of the whole
+}
+
+// I to R: what is there to fetch, and how do things stand. Answered with FileList. Also says that I knows files on this session.
+message FilesRequest {
+  // Set to end a transfer, in either direction. CANCELLED, or DONE or FAILED for one that I received.
+  FileState end = 1;
+}
+
+message FileList {
+  repeated FileOffer offers = 1;  // of R, not ended
+  repeated FileState states = 2;  // of every transfer with this I that R remembers
+}
+
+// ---------------------------------------------------------------- scheduled SMS (see scheduled.md)
+
+// I to R. Answered with ScheduledList (only this message in it) or Error.
+message ScheduleSms {
+  SendSms sms = 1;            // client_message_id is the one of SendSms and SmsStatus too
+  uint64 send_at_ms = 2;      // wall clock, Unix time
+  uint32 max_late_s = 3;      // if the phone was off then: still send within this time; 0 = 3600, at most 86400
+}
+
+message ScheduledRequest {
+  enum Action { ACTION_UNSPECIFIED = 0; GET = 1; CANCEL = 2; }
+  Action action = 1;
+  string client_message_id = 2;  // CANCEL only
+}
+
+message ScheduledSms {
+  string client_message_id = 1;
+  enum State {
+    STATE_UNSPECIFIED = 0;
+    WAITING = 1;
+    HANDED_OVER = 2;          // given to the sending of SMS; SmsStatus tells the rest
+    CANCELLED = 3;
+    MISSED = 4;               // the phone was off for longer than max_late_s
+    FAILED = 5;               // could not be given to the sending: no permission, or no such SIM
+  }
+  State state = 2;
+  uint64 send_at_ms = 3;
+  // WAITING only.
+  string address = 4;
+  string body = 5;
+  int32 subscription_id = 6;
+}
+
+// The reply to ScheduleSms and ScheduledRequest; afterwards also unsolicited, whole. Never needs an Ack.
+message ScheduledList {
+  repeated ScheduledSms messages = 1;
+  bool inexact = 2;           // Android does not allow exact times: they may go out some minutes late
+}
+
+// ---------------------------------------------------------------- blocking (see blocking.md)
+
+message BlockRule {
+  enum Kind {
+    KIND_UNSPECIFIED = 0;
+    NUMBER = 1;               // this number, with or without its country code
+    PREFIX = 2;               // every number that begins like this
+    SENDER = 3;               // an alphanumeric sender, any case
+    WITHHELD = 4;             // calls without a number; `value` is empty
+  }
+  Kind kind = 1;
+  string value = 2;
+  bool calls = 3;
+  bool messages = 4;          // I puts them aside; R does nothing with it but keep it
+}
+
+message BlockRequest {
+  enum Action { ACTION_UNSPECIFIED = 0; GET = 1; SET = 2; }
+  Action action = 1;
+  // SET only: the whole list takes the place of the old one, if `revision` is the one of R's list.
+  uint64 revision = 2;
+  repeated BlockRule rules = 3;
+  bool reject_on_phone = 4;   // SET only: also do not let such calls ring on the Android phone, if it may do that
+}
+
+// The reply to every BlockRequest; afterwards also unsolicited. Never needs an Ack.
+message BlockState {
+  uint64 revision = 1;        // 0 = there was never a list
+  repeated BlockRule rules = 2;
+  bool reject_on_phone = 3;   // as set
+  enum Screening {
+    SCREENING_UNSPECIFIED = 0;
+    ACTIVE = 1;               // Android asks SimBridge about incoming calls
+    NOT_ALLOWED = 2;          // the user has not given SimBridge that role
+    NOT_AVAILABLE = 3;
+  }
+  Screening screening = 4;
+  uint64 paused_until_ms = 5; // after an emergency call nothing is blocked until then (Unix time); 0 = not paused
+}
+
+// ---------------------------------------------------------------- mirrored notifications (see notifications.md)
+
+// I to R. Answered with MirrorState; from then on this session gets MirrorChange.
+message MirrorRequest {
+  bool stop = 1;              // no MirrorChange on this session any more
+}
+
+message MirrorState {
+  enum State {
+    STATE_UNSPECIFIED = 0;
+    OFF = 1;                  // not switched on on the Android phone; nothing is read
+    NOT_ALLOWED = 2;          // switched on, but Android's notification access is missing
+    ON = 3;
+  }
+  State state = 1;
+  uint32 apps = 2;            // how many apps the user chose on the Android phone
+  repeated MirroredNotification notifications = 3;  // shown there now, newest first, at most 50
+}
+
+// Never needs an Ack; what is lost with a session comes with the next MirrorState.
+message MirrorChange {
+  repeated MirroredNotification posted = 1;  // new, or a new text under a known key
+  repeated string removed = 2;               // keys
+  MirrorState state = 3;      // set when `state` or `apps` changed, without notifications
+}
+
+message MirroredNotification {
+  string key = 1;             // opaque, the same for an update
+  string app_id = 2;          // opaque, the same for every notification of one app
+  string app_name = 3;        // at most 60 characters
+  string title = 4;           // at most 120
+  string text = 5;            // at most 1000
+  uint64 posted_ms = 6;
+  bool hidden = 7;            // title and text are left out: a one-time code, or Android hides it
+}
+
+// ---------------------------------------------------------------- reading and deleting on both phones (see rows.md)
+
+// I to R. Answered with PhoneAccess; afterwards also unsolicited on this session. Never needs an Ack.
+message PhoneAccessRequest {}
+
+message PhoneAccess {
+  enum State {
+    STATE_UNSPECIFIED = 0;
+    OFF = 1;                  // not switched on on the Android phone
+    NOT_YET = 2;              // switched on, but Android's permission is missing: the helper has not been there to give it, or it was refused
+    ON = 3;
+  }
+  State messages = 1;         // I may mark messages read and delete them
+  State calls = 2;            // I may delete entries of the call log
+  bool contacts = 3;          // contacts may be edited
+}
+
+enum RowKind {
+  ROW_KIND_UNSPECIFIED = 0;
+  ROW_KIND_SMS = 1;
+  ROW_KIND_MMS = 2;
+  ROW_KIND_CALL = 3;
+}
+
+// One SMS, MMS or call. Android may use the id of a deleted one again: only both together name it.
+message RowRef {
+  int64 id = 1;
+  uint64 date_ms = 2;
+  string address = 3;         // DeleteRows of SMS and calls: as I knows it
+}
+
+// I to R: is everything still there that I could know. Answered with RowsState or Error.
+message RowsRequest {
+  RowKind kind = 1;
+  // Of the last RowsState that I has finished with; 0 and 0: none.
+  int64 through_id = 2;
+  fixed64 stamp = 3;
+}
+
+// The reply to RowsRequest. Unsolicited only with `kind`: something was deleted or read, I asks. Never needs an Ack.
+message RowsState {
+  RowKind kind = 1;
+  bool same = 2;              // nothing was deleted up to `through_id` of the request
+  int64 through_id = 3;       // for the next request
+  fixed64 stamp = 4;
+}
+
+// I to R: what is with these. At most 400. Answered with RowsChecked or Error.
+message RowsCheck {
+  RowKind kind = 1;
+  repeated int64 ids = 2;     // ascending
+  repeated uint64 dates_ms = 3;  // as many as `ids`
+}
+
+message RowsChecked {
+  RowKind kind = 1;
+  uint32 count = 2;           // as many as were asked about; otherwise I uses nothing of it
+  repeated uint32 gone = 3;   // their places in the request, ascending
+  repeated uint32 read = 4;   // received messages that are read on the Android phone, likewise
+}
+
+// I to R, after the user's confirmation. Answered with RowsDeleted or Error.
+message DeleteRows {
+  string client_id = 1;       // 1 to 64 of A-Z a-z 0-9 - _; the same in every repeat
+  RowKind kind = 2;
+  repeated RowRef rows = 3;   // 1 to 100
+  // The one row in `rows` is the newest that I knows: it goes, and everything that is neither newer nor of a larger id. Of the
+  // conversation `thread_id`, or for ROW_KIND_CALL of the whole log.
+  bool and_older = 4;
+  int64 thread_id = 5;        // with and_older for SMS and MMS
+}
+
+message RowsDeleted {
+  // Still there: another one has that id now, or Android did not delete it. Empty: none of them is there any more.
+  repeated int64 kept = 1;
+}
+
+// ---------------------------------------------------------------- several devices (see several.md)
+
+// I to R: from now on tell this session what the user does on the other paired devices. Sent on each new active session. Answered with Ack.
+message ElsewhereRequest {}
+
+// R to I, without in_reply_to, on the active session, only after ElsewhereRequest on that session. No Ack. One of the fields is set.
+message Elsewhere {
+  // Another paired device sent this message through R: box SENT or FAILED, as it is in Android's store now.
+  SmsMessage sent = 1;
+  // Another paired device has read this conversation up to these bounds (MarkThreadRead, the same rules); whatever R's switch says.
+  MarkThreadRead read = 2;
+}

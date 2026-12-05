@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="simbridge_link_channel">Connection to your other phone</string>
+    <string name="simbridge_link_notification_title">Ready for your other phone</string>
+    <string name="simbridge_link_notification_text">Keeps calls and messages connected over Bluetooth and Wi‑Fi.</string>
+    <string name="simbridge_ring_channel">Find this phone</string>
+    <string name="simbridge_ring_title">Your other phone is looking for this phone</string>
+    <string name="simbridge_ring_text">Touch to stop the sound. A volume button stops it too.</string>
+    <string name="simbridge_ring_stop">Stop</string>
+    <string name="simbridge_silence_channel">Silent during calls on the other phone</string>
+    <string name="simbridge_silence_title">Your other phone has this call</string>
+    <string name="simbridge_silence_text">So this phone is silent and its microphone is off, also when you press Speaker, Mute or a volume button here. Emergency calls are never silenced.</string>
+    <string name="simbridge_silence_here">Continue on this phone</string>
+    <string name="simbridge_files_channel">Files from your other phone</string>
+    <string name="simbridge_files_progress_channel">Progress of files</string>
+    <string name="simbridge_files_ask_title">Your other phone wants to send a file</string>
+    <string name="simbridge_files_ask_public">Unlock this phone to see what it is.</string>
+    <plurals name="simbridge_files_several">
+        <item quantity="one">%1$d file, %2$s</item>
+        <item quantity="other">%1$d files, %2$s</item>
+    </plurals>
+    <string name="simbridge_files_accept">Accept</string>
+    <string name="simbridge_files_refuse">Decline</string>
+    <string name="simbridge_files_cancel">Cancel</string>
+    <string name="simbridge_files_receiving">Receiving from your other phone</string>
+    <string name="simbridge_files_sending">Sending to your other phone</string>
+    <string name="simbridge_files_both">Files to and from your other phone</string>
+    <plurals name="simbridge_files_done">
+        <item quantity="one">A file from your other phone has arrived</item>
+        <item quantity="other">%1$d files from your other phone have arrived</item>
+    </plurals>
+    <string name="simbridge_files_done_text">They are in Downloads, in the folder SimBridge.</string>
+    <string name="simbridge_files_done_text_old">They are in SimBridge’s own folder: Android, data, dev.simbridge, files, Download, SimBridge.</string>
+    <string name="simbridge_mirror_service">Notifications on your iPhone</string>
+</resources>

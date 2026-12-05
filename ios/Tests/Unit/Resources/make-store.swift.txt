@@ -1,0 +1,31 @@
+import Foundation
+import SwiftData
+// Makes a store with the schema of 356af57. Invented content.
+let url = URL(fileURLWithPath: CommandLine.arguments[1])
+let container = try ModelContainer(for: StoredThread.self, StoredMessage.self, StoredValue.self, StoredCall.self, StoredContact.self, StoredPhoto.self, configurations: ModelConfiguration(url: url, cloudKitDatabase: .none))
+let context = ModelContext(container)
+let date = Date(timeIntervalSince1970: 1_790_000_000)
+for t in 0..<3 {
+    let thread = StoredThread(id: UUID(uuidString: "00000000-0000-0000-0000-00000000000\(t)")!, address: t == 2 ? "SampleBank" : "+1555010\(t)")
+    thread.phoneThreadID = 10 + t; thread.hasMessages = true; thread.lastDate = date.addingTimeInterval(Double(t)); thread.lastText = "Text \(t).4"; thread.unreadCount = t == 1 ? 2 : 0
+    thread.isPinned = t == 0; thread.isComplete = t == 2; thread.removedThroughMs = t == 2 ? 77 : 0; thread.lastSubscriptionID = 2
+    context.insert(thread)
+    for m in 0..<5 {
+        let message = StoredMessage(threadID: thread.id, date: date.addingTimeInterval(Double(m)), order: 100 * t + m, text: "Text \(t).\(m)", isOutgoing: m == 2 || m == 3, status: m == 3 ? .failed : .delivered, subscriptionID: 2)
+        message.phoneID = m == 3 ? 0 : 100 * t + m + 1; message.phoneDateMs = m == 3 ? 0 : 1_790_000_000_000 + m * 1000
+        message.isUnread = t == 1 && m >= 3 && !message.isOutgoing || (t == 1 && m < 2 && m == 1); message.isAnnounced = m < 4; message.clientID = m == 3 ? "client-\(t)" : ""; message.needsNewClientID = m == 3
+        context.insert(message)
+    }
+}
+context.insert(StoredValue(name: "syncedThrough", data: Data("1790000004000".utf8)))
+context.insert(StoredValue(name: "identity", data: Data([1, 2, 3])))
+for c in 0..<4 {
+    let call = StoredCall(PhoneCall(id: c + 1, address: c == 3 ? "" : "+1555010\(c)", dateMs: 1_790_000_000_000 + c, duration: c * 10, kind: CallLogKind(rawValue: c + 1)!, subscriptionID: 1), isNew: c == 2)
+    call.isRemoved = c == 3
+    context.insert(call)
+}
+let numbers = try JSONEncoder().encode([ContactNumber(number: "+1 555 0100", normalized: "+15550100", label: "Mobile")])
+context.insert(StoredContact(lookupKey: "a", name: "Anna Sample", numbers: numbers, generation: 3))
+context.insert(StoredPhoto(lookupKey: "a", jpeg: Data([0xFF, 0xD8, 9])))
+try context.save()
+print(try context.fetchCount(FetchDescriptor<StoredMessage>()))

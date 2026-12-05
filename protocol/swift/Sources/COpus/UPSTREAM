@@ -1,0 +1,20 @@
+libopus, BSD-3-Clause (opus/COPYING, opus/AUTHORS)
+version: 1.6.1
+url: https://downloads.xiph.org/releases/opus/opus-1.6.1.tar.gz
+sha256: 6ffcb593207be92584df15b32466ed64bbec99109f007c82205f0194572411a1
+
+The hash is the one published on https://opus-codec.org/downloads/ (read on 2026-11-23). On that day downloads.xiph.org
+answered 302 to https://ftp.osuosl.org/pub/xiph/releases/opus/opus-1.6.1.tar.gz; the file was fetched through that redirect
+and its hash is equal to the published one.
+
+The files of FILES are copied unchanged by scripts/vendor-opus.sh; `--check` compares them with a tarball.
+Left out: everything that a mono encoder and decoder do not link (multistream, projection, float SILK, dnn, tests, assembly).
+Build settings are in Package.swift. shim.c and include/COpus.h are ours.
+
+Why fixed-point (FIXED_POINT, DISABLE_FLOAT_API) and no SIMD:
+- The sound is 16 bit integers on both phones and on the wire's two ends; float would only convert back and forth.
+- Integer arithmetic gives the same bytes on the Mac, in the simulator, on the iPhone and in the Android NDK, so one set of
+  test vectors (encoder output, decoder output, concealment) proves all of them. Float results differ by compiler.
+- The float build adds the music/speech analysis: of no use at 16 kHz with the VOIP application.
+- Cost: plain C -O2 is fast enough. Assembly would save battery, not time.
+ENABLE_HARDENING is on: a broken invariant inside libopus ends the process instead of writing out of bounds.

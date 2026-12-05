@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="simbridge_remote_channel">اتصال به گوشی سیم‌کارت‌دار</string>
+    <string name="simbridge_remote_notification_title">آماده‌ی اتصال به گوشی سیم‌کارت‌دار</string>
+    <string name="simbridge_remote_notification_text">SimBridge اتصال به گوشی سیم‌کارت‌دار را نگه می‌دارد.</string>
+    <string name="simbridge_remote_channel_ring">تماس‌های ورودی</string>
+    <string name="simbridge_remote_channel_quiet">تماس‌های ورودی، بی‌صدا</string>
+    <string name="simbridge_remote_channel_call">تماس در جریان</string>
+    <string name="simbridge_remote_incoming">تماس ورودی گوشی سیم‌کارت‌دار</string>
+    <string name="simbridge_remote_ongoing">تماس گوشی سیم‌کارت‌دار</string>
+    <string name="simbridge_remote_calling">در حال تماس…</string>
+    <string name="simbridge_remote_on_hold">در انتظار</string>
+    <string name="simbridge_remote_unknown">ناشناس</string>
+    <string name="simbridge_remote_answer">جواب</string>
+    <string name="simbridge_remote_decline">رد</string>
+    <string name="simbridge_remote_hang_up">قطع</string>
+    <string name="simbridge_remote_text">پیام</string>
+    <string name="simbridge_remote_text_1">الان نمی‌توانم صحبت کنم. زنگ می‌زنم.</string>
+    <string name="simbridge_remote_text_2">در راهم.</string>
+    <string name="simbridge_remote_text_3">می‌شود بعداً زنگ بزنم؟</string>
+</resources>

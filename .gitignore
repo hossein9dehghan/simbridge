@@ -1,0 +1,42 @@
+# macOS
+.DS_Store
+
+# Android / Gradle
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/.idea/
+android/captures/
+android/.kotlin/
+*.iml
+*.apk
+*.aab
+*.keystore
+*.jks
+
+# Xcode
+ios/build/
+ios/DerivedData/
+*.xcuserstate
+xcuserdata/
+
+# Phase 0 raw recordings (call audio — never commit)
+docs/device-results/**/*.wav
+
+# Design review screenshots: regenerate with ios/scripts/screenshots.sh
+docs/design/review/
+
+# Working notes: kept on this Mac, not in the repository
+**/HANDOFF.md
+docs/TASKS.md
+docs/PROJECT_BRIEF.md
+docs/phase0.md
+docs/p0b-notes.md
+docs/test-night.md
+docs/device-results/
+docs/release/
+
+# Local output and tools
+dist/
+scratchpad/

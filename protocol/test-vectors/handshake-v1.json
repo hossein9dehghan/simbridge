@@ -1,0 +1,126 @@
+{
+  "inputs": {
+    "e_I": "8224199911f394c999099165d9f53224d6126ba1479d8e434ec06368753d5cc4",
+    "e_R": "48b1257f0feeb503ec692c50558b9453007fdb137f7e11900f48af58950ce690",
+    "nonce_I": "3248af49253a6ad52e87d4e7a50ffc79ca570e2fccb15266c7bc772ff588ff73",
+    "nonce_R": "247d7b73197c8ccb3e0c7ad1e20cb432480c293d18a41a91089730a9b39fdc34",
+    "pairing_secret": "325d729bc09e269a1387fbaa16f304b8",
+    "s_I": "4cc7b0331a3f2d0ab6a9c42c330f66c3290c05a9543cc0fbdaa9c2fa6ed18276",
+    "s_R": "83e194d25242e383b2dad1522f61bb4d01506740a3e12bb032f35d2e7c8cd2df"
+  },
+  "modes": {
+    "pair": {
+      "E_I": "048ec9c03db81bdb06a30f0a20b6750c75fddcaf3101a37aacb323e114653d70df505e03ea006a1acc6b2ba4e9866b54ad713687b6e9517d087d1c2a370181d2e5",
+      "E_R": "049f3d9389d2669674c76756522cac21737ae168f6716ac262541b2f48b2572a917d546bd1cbe8a79980e5abbaf01d07f5aeb2804610d95af9d0ba10ffc2fb78fb",
+      "S_I": "04aba9ed76ce0c06d0eb233394d5100b28422eb114795da986bfd9bcd556180a3d61f798ef6db837e622fe65145d962b30a1fee4a8e8262d27d0646495c8d77880",
+      "S_R": "0417df34cb81f1de058c029b61c0fc2f74e3955ff2f9b3f0ee5bd7979fe00b38f6704aeda9ec69df07c237c87ae60012e6f85beaa4910ef68cd0f9879d36c48c6b",
+      "client_finished": "04e126a5235282749b45eadea1c6d43950c5d940f22ce728a206de9369444e7e43",
+      "client_hello": "010101048ec9c03db81bdb06a30f0a20b6750c75fddcaf3101a37aacb323e114653d70df505e03ea006a1acc6b2ba4e9866b54ad713687b6e9517d087d1c2a370181d2e504aba9ed76ce0c06d0eb233394d5100b28422eb114795da986bfd9bcd556180a3d61f798ef6db837e622fe65145d962b30a1fee4a8e8262d27d0646495c8d778803248af49253a6ad52e87d4e7a50ffc79ca570e2fccb15266c7bc772ff588ff73",
+      "dh1": "0e9e136e3dc060e52bf199ad80c9156aa579807d8adbc36163ef750167f085bc",
+      "dh2": "018d5094391babcae832647a963e347c129228c88884fe00afa4126bc3423919",
+      "dh3": "e1c469de13dfa0a90d6ca1898d1c1c9bde82a0a49ded6ba452607d703fd9944b",
+      "fk_I": "292d40ccc692e4c489d3d9dcb167f790bab37c44b1df19f75b86cc5a408c8801",
+      "fk_R": "2bf26774122e526d7a366b10b565204fab808ad8ea8b746ff1426b08002e1c8a",
+      "key_audio_i2r": "0be93fff343ec1c67710e5eb7eccff44ac160bffc55296defd88acf17832ff93",
+      "key_audio_r2i": "4ee25d06f3fdb27c38ed547f05fdb4040335ad9d6d4726fb845f2b91bccb72f2",
+      "key_control_i2r": "4ebb32ac486491e4945d4c483b883750cd5cbab76af3d69857db010493fc031f",
+      "key_control_r2i": "90499d3f10ecd824301153e2d1a73180b6f319e52c2f3fe96e7e5a4420ab739d",
+      "prk": "2cf4d58c51fe92c35fa118229f1576b90e2eddae4aa957bc3596b5a8ec402020",
+      "records": [
+        {
+          "channel": "control",
+          "counter": 0,
+          "dir": "i2r",
+          "plaintext_hex": "68656c6c6f2066726f6d206950686f6e65",
+          "record_hex": "1000000000000000008f1a24065d664c5dc45b57d9d506f0eb55698145fb44c84041da48d7db6d9a4a29",
+          "type": 16
+        },
+        {
+          "channel": "control",
+          "counter": 1,
+          "dir": "i2r",
+          "plaintext_hex": "d8b3d984d8a7d985",
+          "record_hex": "100000000000000001ceaa12e3fa860a80db80cde626463b62bf167a1263648ce4",
+          "type": 16
+        },
+        {
+          "channel": "control",
+          "counter": 0,
+          "dir": "r2i",
+          "plaintext_hex": "68656c6c6f2066726f6d20416e64726f6964",
+          "record_hex": "100000000000000000e5f0ac60f89dc4a5c572fc194260d1a762ccc53a3bfb9da0a9c629d663bbc9f53faa",
+          "type": 16
+        },
+        {
+          "channel": "audio",
+          "counter": 0,
+          "dir": "r2i",
+          "plaintext_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f2021222324252627",
+          "record_hex": "200000000000000000f98c09dbb12da0cccae785a295af0b6b0e99c75d8750b1f8398b733b6088b9ef80b333da6b5a4cca21b053bba4e91ea9b3dd3bcaeaf3241a",
+          "type": 32
+        }
+      ],
+      "server_finished": "035e965639f8a52655b65f9cdbba89c554dbc846a9b5645d8f008e2688af8c974a",
+      "server_hello": "0201049f3d9389d2669674c76756522cac21737ae168f6716ac262541b2f48b2572a917d546bd1cbe8a79980e5abbaf01d07f5aeb2804610d95af9d0ba10ffc2fb78fb247d7b73197c8ccb3e0c7ad1e20cb432480c293d18a41a91089730a9b39fdc34",
+      "session_id": "f7d39e873545730ce3ad52065c80ea79",
+      "th": "7cc276eace49fd4b25fe34fef77123f1fe171bcc9c4de7f326823d14a9ff12f8"
+    },
+    "resume": {
+      "E_I": "048ec9c03db81bdb06a30f0a20b6750c75fddcaf3101a37aacb323e114653d70df505e03ea006a1acc6b2ba4e9866b54ad713687b6e9517d087d1c2a370181d2e5",
+      "E_R": "049f3d9389d2669674c76756522cac21737ae168f6716ac262541b2f48b2572a917d546bd1cbe8a79980e5abbaf01d07f5aeb2804610d95af9d0ba10ffc2fb78fb",
+      "S_I": "04aba9ed76ce0c06d0eb233394d5100b28422eb114795da986bfd9bcd556180a3d61f798ef6db837e622fe65145d962b30a1fee4a8e8262d27d0646495c8d77880",
+      "S_R": "0417df34cb81f1de058c029b61c0fc2f74e3955ff2f9b3f0ee5bd7979fe00b38f6704aeda9ec69df07c237c87ae60012e6f85beaa4910ef68cd0f9879d36c48c6b",
+      "client_finished": "04124a87ff55c0afc0376ebb155acb8b9da0dbc376a836fbb79bb7fd50564c78f4",
+      "client_hello": "010102048ec9c03db81bdb06a30f0a20b6750c75fddcaf3101a37aacb323e114653d70df505e03ea006a1acc6b2ba4e9866b54ad713687b6e9517d087d1c2a370181d2e504aba9ed76ce0c06d0eb233394d5100b28422eb114795da986bfd9bcd556180a3d61f798ef6db837e622fe65145d962b30a1fee4a8e8262d27d0646495c8d778803248af49253a6ad52e87d4e7a50ffc79ca570e2fccb15266c7bc772ff588ff73",
+      "dh1": "0e9e136e3dc060e52bf199ad80c9156aa579807d8adbc36163ef750167f085bc",
+      "dh2": "018d5094391babcae832647a963e347c129228c88884fe00afa4126bc3423919",
+      "dh3": "e1c469de13dfa0a90d6ca1898d1c1c9bde82a0a49ded6ba452607d703fd9944b",
+      "fk_I": "9a04b3ee0f9e1f04e18d46e2ff967b050d38e5df5e41914a06d210af892c354a",
+      "fk_R": "200d9266d859bbde4f875948adc36a89876aed1cbc6a8dfb97fff8286592f2b0",
+      "key_audio_i2r": "ddda6a678ff848f2ee2d04387d7a15349251c01b4a34bef2388b4f937cbd0dfa",
+      "key_audio_r2i": "a70c6eeb2b51736b2b8a6ed1729afd73fbba393753d74b86d5fb494bc596817c",
+      "key_control_i2r": "69eda39381d4e94e1b4ef0b506e71714c5286eaad92692c869979b93f312663a",
+      "key_control_r2i": "19beb10518f66f5a0ac3566e68b22f24f307199594bdd7c0868b4ce332ef1d21",
+      "prk": "b69b1b5aba9ea40c3938eaeb3411cec203c5a94a0fa7ab6fcba19400ca3b75ad",
+      "records": [
+        {
+          "channel": "control",
+          "counter": 0,
+          "dir": "i2r",
+          "plaintext_hex": "68656c6c6f2066726f6d206950686f6e65",
+          "record_hex": "1000000000000000007a48c7036eaa741000303be36a357e08a7868656198e5fd0a9bf9bc8d0b4bf45eb",
+          "type": 16
+        },
+        {
+          "channel": "control",
+          "counter": 1,
+          "dir": "i2r",
+          "plaintext_hex": "d8b3d984d8a7d985",
+          "record_hex": "10000000000000000175ef4995e80f2cf5389e3b49b48618f41d84997bc625b6d5",
+          "type": 16
+        },
+        {
+          "channel": "control",
+          "counter": 0,
+          "dir": "r2i",
+          "plaintext_hex": "68656c6c6f2066726f6d20416e64726f6964",
+          "record_hex": "1000000000000000001f78d7138ce5a61396b0574b50cf3ffa0b7821ba4d206d6b4d7af9fa651f5aa89b01",
+          "type": 16
+        },
+        {
+          "channel": "audio",
+          "counter": 0,
+          "dir": "r2i",
+          "plaintext_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f2021222324252627",
+          "record_hex": "20000000000000000096c4c38ee4e6058085a45fa9ea65e646b767ef07d9899e63f8165339eb92250d0a7360486cc53f82f2b7d194ac8937363855993806ac3618",
+          "type": 32
+        }
+      ],
+      "server_finished": "031a6c322a9b93cbb7eaeaedcec95428594932854d0cc17409ffb8286c82da9d1c",
+      "server_hello": "0201049f3d9389d2669674c76756522cac21737ae168f6716ac262541b2f48b2572a917d546bd1cbe8a79980e5abbaf01d07f5aeb2804610d95af9d0ba10ffc2fb78fb247d7b73197c8ccb3e0c7ad1e20cb432480c293d18a41a91089730a9b39fdc34",
+      "session_id": "d39c78e50c0b932a9c88176f69129b64",
+      "th": "eb50d6662919a19bf3c4205be5673968a22cca42ba8b9a5019f08b0e664e506d"
+    }
+  },
+  "version": 1
+}

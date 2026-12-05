@@ -1,0 +1,124 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "%lld are too large: a file can have at most 1 GB." : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld is too large: a file can have at most 1 GB."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld are too large: a file can have at most 1 GB."
+                }
+              }
+            }
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld فایل زیادی بزرگ است: حداکثر ۱ گیگابایت."
+          }
+        }
+      }
+    },
+    "%lld could not be read." : {
+      "localizations" : {
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld فایل خوانده نشد."
+          }
+        }
+      }
+    },
+    "A file can have at most 1 GB." : {
+      "localizations" : {
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "حجم فایل حداکثر می‌تواند ۱ گیگابایت باشد."
+          }
+        }
+      }
+    },
+    "No Android phone" : {
+      "localizations" : {
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "گوشی اندرویدی نیست"
+          }
+        }
+      }
+    },
+    "Nothing to send" : {
+      "localizations" : {
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "چیزی برای فرستادن نیست"
+          }
+        }
+      }
+    },
+    "Only files, photos and videos can be sent." : {
+      "localizations" : {
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "فقط فایل، عکس و ویدیو فرستاده می‌شود."
+          }
+        }
+      }
+    },
+    "Open the app and pair it with your Android phone first." : {
+      "localizations" : {
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اول برنامه را باز کنید و آن را با گوشی اندروید جفت کنید."
+          }
+        }
+      }
+    },
+    "Send" : {
+      "localizations" : {
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "فرستادن"
+          }
+        }
+      }
+    },
+    "They are sent when the app is connected. Open it for large files: they need Wi‑Fi and the app on the screen. The Android phone asks there before it takes them." : {
+      "localizations" : {
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "وقتی برنامه وصل باشد فرستاده می‌شوند. برای فایل‌های بزرگ برنامه را باز کنید: به وای‌فای و برنامهٔ باز روی صفحه نیاز دارند. گوشی اندروید همان‌جا می‌پرسد و بعد می‌گیرد."
+          }
+        }
+      }
+    },
+    "To your Android phone" : {
+      "localizations" : {
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "به گوشی اندروید شما"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

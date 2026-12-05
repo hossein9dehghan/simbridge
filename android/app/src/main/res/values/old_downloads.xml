@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Android 8 and 9 keep received files in SimBridge's own folder (OldDownloads), opened through a FileProvider; from 10 on MediaStore. -->
+    <bool name="old_downloads">true</bool>
+</resources>

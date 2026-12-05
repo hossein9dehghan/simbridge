@@ -1,0 +1,149 @@
+SimBridge for Android
+=====================
+
+Copyright (c) 2026 The SimBridge contributors. Released under the MIT License (the file LICENSE at the top of the
+repository), except for the parts below, which are under their own licences.
+
+Third-party notices
+===================
+
+The Wireless debugging code in app/src/main/java/dev/simbridge/adb/ (and its test doubles and
+test data in app/src/test/) is our own Kotlin, with no third-party runtime library. It is NOT a
+clean-room implementation: it was written while reading the sources below, and follows their
+algorithms, constants, message formats and order of operations. We treat those parts as derived
+from them and modified (rewritten in Kotlin). The sources are under the Apache License, Version
+2.0; a copy is in LICENSE-Apache-2.0.txt.
+
+BoringSSL
+  Copyright 2016 The BoringSSL Authors
+  https://boringssl.googlesource.com/boringssl  (crypto/curve25519/spake25519.cc)
+  Used for: Spake2.kt, the scalar handling that Ed25519.kt supports, and the tables in
+  app/src/test/resources/boringssl_spake2_tables.txt, which are copied data.
+
+Android Open Source Project, packages/modules/adb
+  Copyright (C) 2006-2020 The Android Open Source Project
+  https://android.googlesource.com/platform/packages/modules/adb
+  (adb.cpp, pairing_auth/, pairing_connection/, tls/, crypto/, daemon/)
+  Used for: PairingClient.kt, AdbConnection.kt, the certificate and TLS use in AdbKey.kt, AdbMdns.kt
+  (service types), and the test doubles FakePairingServer.kt and FakeAdbd.kt.
+
+Android Open Source Project, system/core/libcrypto_utils
+  Copyright (C) 2016 The Android Open Source Project
+  Used for: the public key format in AdbKey.kt (encodeAndroidPubkey).
+
+scrcpy (Apache License 2.0; a copy is in LICENSE-Apache-2.0.txt)
+  Copyright (C) 2018 Genymobile
+  Copyright (C) 2018-2025 Romain Vimont
+  https://github.com/Genymobile/scrcpy  (server: Workarounds.java, FakeContext.java)
+  Used for: app/src/main/java/dev/simbridge/shell/Workarounds.kt, with its FakeContext. Rewritten in Kotlin and reduced, but the
+  approach, the fields that are filled and the order are scrcpy's, so we treat that file as derived from it and modified.
+
+Shizuku (https://github.com/RikkaApps/Shizuku, Apache License 2.0) was used as a reference for the
+user-facing flow only (pairing code in a notification, loopback connection). No code was copied.
+
+libopus 1.6.1 (BSD-3-Clause), part of the app as libsimbridge_opus.so; source in link/src/main/cpp/opus
+  https://downloads.xiph.org/releases/opus/opus-1.6.1.tar.gz
+  SHA-256 6ffcb593207be92584df15b32466ed64bbec99109f007c82205f0194572411a1
+
+  Copyright 2001-2023 Xiph.Org, Skype Limited, Octasic,
+                      Jean-Marc Valin, Timothy B. Terriberry,
+                      CSIRO, Gregory Maxwell, Mark Borgerding,
+                      Erik de Castro Lopo, Mozilla, Amazon
+
+  Redistribution and use in source and binary forms, with or without
+  modification, are permitted provided that the following conditions
+  are met:
+
+  - Redistributions of source code must retain the above copyright
+  notice, this list of conditions and the following disclaimer.
+
+  - Redistributions in binary form must reproduce the above copyright
+  notice, this list of conditions and the following disclaimer in the
+  documentation and/or other materials provided with the distribution.
+
+  - Neither the name of Internet Society, IETF or IETF Trust, nor the
+  names of specific contributors, may be used to endorse or promote
+  products derived from this software without specific prior written
+  permission.
+
+  THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+  ``AS IS'' AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+  LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+  A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER
+  OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL,
+  EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO,
+  PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR
+  PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF
+  LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING
+  NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
+  SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+  Opus is subject to the royalty-free patent licenses which are
+  specified at:
+
+  Xiph.Org Foundation:
+  https://datatracker.ietf.org/ipr/1524/
+
+  Microsoft Corporation:
+  https://datatracker.ietf.org/ipr/1914/
+
+  Broadcom Corporation:
+  https://datatracker.ietf.org/ipr/1526/
+
+Protocol Buffers, protobuf-javalite and protobuf-kotlin-lite 4.29.3 (BSD-3-Clause), part of the app
+  https://github.com/protocolbuffers/protobuf
+
+  Copyright 2008 Google Inc.  All rights reserved.
+
+  Redistribution and use in source and binary forms, with or without
+  modification, are permitted provided that the following conditions are
+  met:
+
+      * Redistributions of source code must retain the above copyright
+  notice, this list of conditions and the following disclaimer.
+      * Redistributions in binary form must reproduce the above
+  copyright notice, this list of conditions and the following disclaimer
+  in the documentation and/or other materials provided with the
+  distribution.
+      * Neither the name of Google Inc. nor the names of its
+  contributors may be used to endorse or promote products derived from
+  this software without specific prior written permission.
+
+  THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+  "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+  LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+  A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+  OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+  SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+  LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+  DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+  THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+  (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+  OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+AndroidX: Jetpack Compose (runtime, ui, foundation, animation, material3), Activity, Lifecycle,
+Saved State, Core, Collection, Annotation, Startup, Profile Installer, Emoji2 and what they need
+(Apache License 2.0), part of the app
+  Copyright The Android Open Source Project
+  https://developer.android.com/jetpack/androidx
+
+Kotlin standard library, kotlinx.coroutines and JetBrains annotations (Apache License 2.0), part of the app
+  Copyright JetBrains s.r.o. and Kotlin Programming Language contributors
+  https://kotlinlang.org
+
+Guava ListenableFuture (Apache License 2.0), part of the app
+  Copyright The Guava Authors
+  https://github.com/google/guava
+
+ZXing core 3.5.3 (Apache License 2.0), part of the app: reads the pairing code on the second phone
+  Copyright 2007 and later ZXing authors
+  https://github.com/zxing/zxing
+
+Vazirmatn, the "non-Latin" cut (SIL Open Font License 1.1), part of the app
+  Copyright 2015 The Vazirmatn Project Authors
+  https://github.com/rastikerdar/vazirmatn
+  The licence text is in app/src/main/OFL-1.1.txt and in the app itself.
+
+Test-only dependencies, not part of the app: JUnit 4 (EPL-1.0), Hamcrest (BSD-3-Clause),
+Conscrypt (Apache-2.0), ZXing core's QR writer (Apache-2.0), SQLite JDBC by Taro L. Saito (Apache-2.0); for the screenshots also Robolectric (MIT),
+Roborazzi (Apache-2.0) and Compose UI Test (Apache-2.0).

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="simbridge_remote_channel">Connection to the SIM phone</string>
+    <string name="simbridge_remote_notification_title">Ready for the SIM phone</string>
+    <string name="simbridge_remote_notification_text">SimBridge keeps the connection to the phone with the SIM.</string>
+    <string name="simbridge_remote_account" translatable="false">SimBridge</string>
+    <string name="simbridge_remote_channel_ring">Incoming calls</string>
+    <string name="simbridge_remote_channel_quiet">Incoming calls, without a sound</string>
+    <string name="simbridge_remote_channel_call">Call in progress</string>
+    <string name="simbridge_remote_incoming">Incoming call of the SIM phone</string>
+    <string name="simbridge_remote_ongoing">Call of the SIM phone</string>
+    <string name="simbridge_remote_calling">Calling…</string>
+    <string name="simbridge_remote_on_hold">On hold</string>
+    <string name="simbridge_remote_unknown">Unknown</string>
+    <string name="simbridge_remote_answer">Answer</string>
+    <string name="simbridge_remote_decline">Decline</string>
+    <string name="simbridge_remote_hang_up">Hang up</string>
+    <string name="simbridge_remote_text">Message</string>
+    <string name="simbridge_remote_text_1">Can’t talk now. I’ll call you back.</string>
+    <string name="simbridge_remote_text_2">I’m on my way.</string>
+    <string name="simbridge_remote_text_3">Can I call you later?</string>
+</resources>

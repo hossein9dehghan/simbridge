@@ -1,0 +1,160 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "Send a message on ${applicationName}": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringSet": {
+            "state": "translated",
+            "values": [
+              "Send a message on ${applicationName}",
+              "Send a message with ${applicationName}",
+              "Text on ${applicationName}",
+              "Send ${recipient} a message on ${applicationName}",
+              "Message ${recipient} on ${applicationName}",
+              "Text ${recipient} with ${applicationName}"
+            ]
+          }
+        },
+        "fa": {
+          "stringSet": {
+            "state": "translated",
+            "values": [
+              "با ${applicationName} پیام بده",
+              "با ${applicationName} پیام بفرست",
+              "ارسال پیام با ${applicationName}",
+              "با ${applicationName} به ${recipient} پیام بده",
+              "با ${applicationName} به ${recipient} پیام بفرست",
+              "پیام به ${recipient} با ${applicationName}"
+            ]
+          }
+        }
+      }
+    },
+    "Call on ${applicationName}": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringSet": {
+            "state": "translated",
+            "values": [
+              "Call on ${applicationName}",
+              "Make a call on ${applicationName}",
+              "Call with ${applicationName}",
+              "Call ${recipient} on ${applicationName}",
+              "Call ${recipient} with ${applicationName}"
+            ]
+          }
+        },
+        "fa": {
+          "stringSet": {
+            "state": "translated",
+            "values": [
+              "با ${applicationName} زنگ بزن",
+              "با ${applicationName} تماس بگیر",
+              "تماس با ${applicationName}",
+              "با ${applicationName} به ${recipient} زنگ بزن",
+              "با ${applicationName} با ${recipient} تماس بگیر"
+            ]
+          }
+        }
+      }
+    },
+    "Latest messages on ${applicationName}": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringSet": {
+            "state": "translated",
+            "values": [
+              "Latest messages on ${applicationName}",
+              "Read my messages on ${applicationName}",
+              "Messages from ${recipient} on ${applicationName}"
+            ]
+          }
+        },
+        "fa": {
+          "stringSet": {
+            "state": "translated",
+            "values": [
+              "آخرین پیام‌های ${applicationName}",
+              "پیام‌هایم در ${applicationName} را بخوان",
+              "پیام‌های ${recipient} در ${applicationName}"
+            ]
+          }
+        }
+      }
+    },
+    "Ring my Android phone with ${applicationName}": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringSet": {
+            "state": "translated",
+            "values": [
+              "Ring my Android phone with ${applicationName}",
+              "Find my Android phone with ${applicationName}"
+            ]
+          }
+        },
+        "fa": {
+          "stringSet": {
+            "state": "translated",
+            "values": [
+              "با ${applicationName} به گوشی اندرویدم زنگ بزن",
+              "با ${applicationName} گوشی اندرویدم را پیدا کن"
+            ]
+          }
+        }
+      }
+    },
+    "Is ${applicationName} connected": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringSet": {
+            "state": "translated",
+            "values": [
+              "Is ${applicationName} connected",
+              "Connection of ${applicationName}"
+            ]
+          }
+        },
+        "fa": {
+          "stringSet": {
+            "state": "translated",
+            "values": [
+              "${applicationName} وصل است",
+              "اتصال ${applicationName}"
+            ]
+          }
+        }
+      }
+    },
+    "Call a number with ${applicationName}": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringSet": {
+            "state": "translated",
+            "values": [
+              "Call a number with ${applicationName}",
+              "Call this with ${applicationName}"
+            ]
+          }
+        },
+        "fa": {
+          "stringSet": {
+            "state": "translated",
+            "values": [
+              "تماس با یک شماره با ${applicationName}",
+              "با این شماره با ${applicationName} تماس بگیر"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

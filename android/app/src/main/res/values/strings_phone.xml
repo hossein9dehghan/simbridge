@@ -1,0 +1,274 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The second phone: the SIM phone itself (N-53.9). Persian in values-fa. -->
+<resources>
+    <!-- Asking the SIM phone -->
+    <string name="r_asking">Asking the SIM phone…</string>
+    <string name="r_req_not_connected">The SIM phone is not connected. It is asked as soon as it is back.</string>
+    <string name="r_req_no_answer">The SIM phone did not answer. It may have done it all the same; look again in a moment.</string>
+    <string name="r_req_not_allowed">The SIM phone lacks a permission for this. SimBridge there says which, under Check-up.</string>
+    <string name="r_req_busy">Too often, or something else is under way there. Try again in a moment.</string>
+    <string name="r_req_failed">That did not work.</string>
+
+    <!-- Controls -->
+    <string name="r_controls">Controls</string>
+    <string name="r_ctl_off">Switched off on the SIM phone</string>
+    <string name="r_ctl_off_text">Its user decides whether this phone may change its settings. In SimBridge on the SIM phone: Controls from the other phone.</string>
+    <string name="r_ctl_network">Network</string>
+    <string name="r_ctl_sounds">Sounds</string>
+    <string name="r_ctl_phone">The phone</string>
+    <string name="r_ctl_airplane">Airplane mode</string>
+    <string name="r_ctl_refresh">Refresh the network</string>
+    <string name="r_ctl_refresh_text">Airplane mode for five seconds, so that the phone looks for its network again.</string>
+    <string name="r_ctl_data">Mobile data</string>
+    <string name="r_ctl_data_sim">SIM for mobile data</string>
+    <string name="r_ctl_roaming">Data roaming</string>
+    <string name="r_ctl_wifi">Wi‑Fi</string>
+    <string name="r_ctl_dnd">Do not disturb</string>
+    <string name="r_ctl_sound_mode">Ringer</string>
+    <string name="r_ctl_ring">Ring</string>
+    <string name="r_ctl_vibrate">Vibrate</string>
+    <string name="r_ctl_silent">Silent</string>
+    <string name="r_ctl_volume">Ring volume</string>
+    <string name="r_ctl_volume_value">%1$d of %2$d</string>
+    <string name="r_ctl_flashlight">Flashlight</string>
+    <string name="r_ctl_saver">Battery saver</string>
+    <string name="r_ctl_location">Location</string>
+    <string name="r_ctl_screen">Turn the screen off</string>
+    <string name="r_ctl_screen_text">It is never turned on or unlocked from here.</string>
+    <string name="r_ctl_media">Music and videos</string>
+    <string name="r_ctl_previous">Previous</string>
+    <string name="r_ctl_play">Play</string>
+    <string name="r_ctl_pause">Pause</string>
+    <string name="r_ctl_next">Next</string>
+    <string name="r_ctl_restart">Restart the SIM phone</string>
+    <string name="r_ctl_network_1">Network of SIM 1</string>
+    <string name="r_ctl_network_2">Network of SIM 2</string>
+    <string name="r_ctl_generation">Up to %1$dG</string>
+    <string name="r_ctl_network_text">The newest network the SIM may use, and everything older. If it finds no network with it, the SIM phone takes it back by itself.</string>
+    <string name="r_ctl_working">Changing…</string>
+    <string name="r_ctl_needs_helper">Needs the helper on the SIM phone</string>
+    <string name="r_ctl_not_there">The SIM phone has no way to change this</string>
+    <string name="r_ctl_in_call">Not during a call</string>
+    <string name="r_ctl_not_allowed">Android or the phone’s maker does not allow it</string>
+    <string name="r_ctl_needs_bluetooth">Only while the connection goes over Bluetooth: else it would end with Wi‑Fi</string>
+    <string name="r_ctl_needs_usb">Needs USB debugging on the SIM phone</string>
+    <string name="r_ctl_charging">Not while it charges</string>
+    <string name="r_ctl_failed">It did not change</string>
+    <string name="r_ctl_undone">The SIM phone took it back: it did not hear from this phone afterwards</string>
+    <string name="r_ctl_no_service">The SIM phone took it back: the SIM found no network with it</string>
+    <string name="r_ctl_other">Not possible now</string>
+    <string name="r_ctl_undo">The SIM phone waits for a word from here</string>
+    <plurals name="r_ctl_undo_text">
+        <item quantity="one">If this phone cannot reach it any more, it takes the change back by itself in %d second.</item>
+        <item quantity="other">If this phone cannot reach it any more, it takes the change back by itself in %d seconds.</item>
+    </plurals>
+    <string name="r_ctl_text">What the SIM phone reads is shown, not what was asked for. Nothing is changed without your touch, and nothing is repeated after a lost connection.</string>
+    <string name="r_ctl_restart_question">Restart the SIM phone?</string>
+    <string name="r_ctl_restart_text">Calls and messages stop until it is back.</string>
+    <string name="r_ctl_restart_go">Continue</string>
+    <string name="r_ctl_restart_sure">Restart it now?</string>
+    <string name="r_ctl_restart_after">After a restart the SIM phone must be unlocked once on the phone itself before it is there again, and calls may have no sound until it joined Wi‑Fi once.</string>
+    <string name="r_ctl_airplane_on">Airplane mode is on at the SIM phone: no calls or messages</string>
+    <string name="r_ctl_turn_off">Turn off</string>
+    <string name="r_sim_n">SIM %1$d</string>
+
+    <!-- Internet sharing -->
+    <string name="r_share_text">The SIM phone shares its mobile internet over its own Wi‑Fi network or over Bluetooth. Only the switch goes through SimBridge; the internet itself does not.</string>
+    <string name="r_share_hotspot">Hotspot of the SIM phone</string>
+    <string name="r_share_unsupported">The SIM phone offers no hotspot to SimBridge. Android’s own page there can.</string>
+    <string name="r_share_needs_helper">The SIM phone switches it through its helper, which is not connected now.</string>
+    <string name="r_share_drops_wifi">Turning it on takes the SIM phone off its Wi‑Fi. The connection goes on over Bluetooth.</string>
+    <string name="r_share_not_allowed">Android, the phone’s maker or who manages it does not allow it.</string>
+    <string name="r_share_carrier">The carrier did not agree to sharing, or could not be asked. Your plan may not include it.</string>
+    <string name="r_share_wifi">Wi‑Fi of the SIM phone could not start the hotspot.</string>
+    <string name="r_share_bluetooth_failed">Bluetooth of the SIM phone is off, or could not start sharing.</string>
+    <string name="r_share_timeout">Android did not say whether it worked. Try again.</string>
+    <string name="r_share_undone">The SIM phone took it back: it did not hear from this phone afterwards.</string>
+    <string name="r_share_other">It did not work. Try again, or use Android’s own page on the SIM phone.</string>
+    <string name="r_share_still_on">It is still on. The SIM phone may need its helper to turn it off.</string>
+    <string name="r_share_unreadable_text">Android does not let SimBridge read them. They are on the hotspot page of the SIM phone.</string>
+    <string name="r_share_code_text">Another device’s camera joins the network with it. The password is in the code.</string>
+    <string name="r_share_join">Join this network in this phone’s Wi‑Fi settings. Name and password are not kept here.</string>
+    <string name="r_share_bluetooth">Over Bluetooth</string>
+    <string name="r_share_bluetooth_switch">Share over Bluetooth</string>
+    <string name="r_share_bluetooth_how">Pair the two phones once in Android’s Bluetooth settings, then choose the SIM phone there and turn on Internet access.</string>
+    <string name="r_share_bluetooth_named">Pair the two phones once in Android’s Bluetooth settings, then choose “%1$s” there and turn on Internet access.</string>
+    <string name="r_share_vpn">VPN of the SIM phone</string>
+    <string name="r_share_vpn_not_shared">Nothing is shared</string>
+    <string name="r_share_vpn_none">No VPN is on</string>
+    <string name="r_share_vpn_address">Automatic proxy</string>
+    <string name="r_share_vpn_off_text">Its user can switch it on in SimBridge on the SIM phone, under VPN for other devices. Then what this phone asks for through the hotspot can go out through the VPN of the SIM phone.</string>
+    <string name="r_share_vpn_text">In this phone’s Wi‑Fi settings, under the network’s proxy, choose Automatic and type this address. What ignores the proxy goes out without the VPN.</string>
+
+    <!-- Ringing -->
+    <string name="r_ring">Ring the SIM phone</string>
+    <string name="r_ring_text">It rings loudly for up to a minute, also when it is silent, so that you find it. A touch of it stops it.</string>
+    <string name="r_ring_start">Ring</string>
+    <string name="r_ring_stop">Stop</string>
+    <string name="r_ring_ringing">Ringing</string>
+    <string name="r_ring_ringing_for">Ringing, %1$s left</string>
+    <string name="r_ring_found">Somebody stopped it on the phone</string>
+    <string name="r_ring_time_up">It rang for a minute</string>
+    <string name="r_ring_call">It stopped for a call</string>
+    <string name="r_ring_failed">The sound did not start, or stopped</string>
+    <string name="r_ring_busy">Not now: a call is going on, or it rang too often.</string>
+    <string name="r_ring_silent">Do not disturb or a low volume may keep it from being heard.</string>
+    <string name="r_ring_how">The volume of its alarms is put back afterwards.</string>
+
+    <!-- Check-up -->
+    <string name="r_check_all">Everything that SimBridge needs on the SIM phone is there.</string>
+    <plurals name="r_check_count">
+        <item quantity="one">%d thing on the SIM phone needs attention.</item>
+        <item quantity="other">%d things on the SIM phone need attention.</item>
+    </plurals>
+    <string name="r_check_fix">Nothing is fixed from here: open SimBridge on the SIM phone, Check-up, which has the way to each.</string>
+    <string name="r_check_other_thing">Something else on the SIM phone</string>
+    <string name="r_check_off">Switched off.</string>
+    <string name="r_check_not_allowed">A permission is missing.</string>
+    <string name="r_check_partly">Some permissions are missing.</string>
+    <string name="r_check_not_available">Not on this phone.</string>
+    <string name="r_check_not_connected">Not connected.</string>
+    <string name="r_check_starting">Starting.</string>
+    <string name="r_check_failed">It failed.</string>
+    <string name="r_check_restricted">Android does not let SimBridge run in the background.</string>
+    <string name="r_check_may_sleep">It may stop while the phone sleeps.</string>
+    <string name="r_check_not_paired">Wireless debugging does not know SimBridge.</string>
+    <string name="r_check_no_wifi">No Wi‑Fi.</string>
+    <string name="r_check_developer">Developer options are off.</string>
+    <string name="r_check_wireless">Wireless debugging is off.</string>
+    <string name="r_check_other_wifi">Another Wi‑Fi network.</string>
+    <string name="r_check_expires">Android may forget it soon.</string>
+    <plurals name="r_check_days">
+        <item quantity="one">%d day old.</item>
+        <item quantity="other">%d days old.</item>
+    </plurals>
+    <string name="r_check_not_tried">Known after the first call with sound.</string>
+    <string name="r_check_not_confirmed">Not confirmed on this model yet.</string>
+    <string name="r_check_unknown">Android does not say.</string>
+    <string name="r_check_switched_off">Switched off in SimBridge there.</string>
+    <string name="r_check_old">An older helper; it is replaced by itself.</string>
+    <string name="r_check_model">Model</string>
+    <string name="r_check_android">Android</string>
+    <string name="r_check_app">SimBridge</string>
+    <string name="r_check_again">Look again</string>
+    <string name="r_check_test">To test a call: call the SIM phone’s number from a third phone, answer here, speak both ways, then look again.</string>
+
+    <!-- Files -->
+    <string name="r_files_text">Photos and files go between this phone and the SIM phone directly. Each one is accepted on the phone that gets it.</string>
+    <string name="r_files_send">Send files</string>
+    <string name="r_files_call">During a call nothing moves over Bluetooth. It goes on afterwards, or over Wi‑Fi.</string>
+    <string name="r_files_asking">For you</string>
+    <string name="r_files_from_phone">from the SIM phone</string>
+    <string name="r_files_accept">Accept</string>
+    <string name="r_files_refuse">Decline</string>
+    <string name="r_files_under_way">Under way</string>
+    <string name="r_files_over">Finished</string>
+    <string name="r_files_clear">Clear the list</string>
+    <string name="r_files_where">What arrives is in Downloads, SimBridge. Until then the pieces are kept here for a day, and unpairing deletes them.</string>
+    <string name="r_files_where_old">On Android 8 and 9 what arrives is in SimBridge’s own folder (Android, data, dev.simbridge, files, Download, SimBridge); removing SimBridge deletes it. Until then the pieces are kept here for a day, and unpairing deletes them.</string>
+    <string name="r_files_empty">The file is empty.</string>
+    <string name="r_files_unreadable">The file could not be read.</string>
+    <string name="r_files_gone_here">The file is not there any more.</string>
+    <string name="r_files_preparing">Preparing…</string>
+    <string name="r_files_nothing">Nothing to send.</string>
+    <string name="r_files_pair_first">Pair the SIM phone first.</string>
+    <string name="r_files_offered_there">Offered to the SIM phone. It is sent when it is accepted there.</string>
+    <string name="r_files_offered">A file from the SIM phone</string>
+    <string name="r_files_arrived">A file arrived</string>
+    <string name="r_files_share_label">Send to the SIM phone</string>
+    <string name="r_channel_files">Files</string>
+
+    <!-- The SIM phone's notifications -->
+    <string name="r_mirror">Notifications of the SIM phone</string>
+    <string name="r_mirror_text">What apps on the SIM phone show as notifications, shown here too. Read only: nothing is answered or removed there from here.</string>
+    <string name="r_mirror_switch">Show them here</string>
+    <string name="r_mirror_switch_text">Off until you want it, also on the SIM phone.</string>
+    <string name="r_mirror_off_text">On the SIM phone its user must switch it on too, give Android’s notification access, and choose each app.</string>
+    <string name="r_mirror_phone_off">Switched off on the SIM phone. In SimBridge there: Notifications on the other phone.</string>
+    <string name="r_mirror_phone_access">Switched on on the SIM phone, but Android’s notification access is missing there.</string>
+    <string name="r_mirror_no_apps">No app is chosen on the SIM phone yet.</string>
+    <string name="r_mirror_now">Shown there now</string>
+    <string name="r_mirror_line">%1$s: %2$s</string>
+    <string name="r_mirror_hidden">Hidden: a code, or Android hides it</string>
+    <string name="r_mirror_apps">Apps</string>
+    <string name="r_mirror_notify">Notify</string>
+    <string name="r_mirror_list">Only in the list</string>
+    <string name="r_mirror_hide">Off</string>
+    <string name="r_mirror_privacy">Texts of banks and messengers may be among them. They are kept in memory only and go with the pairing.</string>
+    <string name="r_channel_mirror">Notifications of the SIM phone</string>
+
+    <!-- Backup -->
+    <string name="r_backup">Backup</string>
+    <string name="r_backup_make">Make a backup</string>
+    <string name="r_backup_passphrase">Passphrase</string>
+    <string name="r_backup_again">Repeat passphrase</string>
+    <string name="r_backup_save">Save the backup…</string>
+    <string name="r_backup_saved">Saved.</string>
+    <string name="r_backup_make_text">Texts and the call list in one encrypted file, the same kind as the iPhone app’s. Pictures, contacts and settings are not in it. At least %1$d characters; without the passphrase nobody can open it, we cannot either.</string>
+    <string name="r_backup_import">Import a backup</string>
+    <string name="r_backup_import_passphrase">Passphrase of the backup</string>
+    <string name="r_backup_choose">Choose the file…</string>
+    <string name="r_backup_of">Backup of %1$s</string>
+    <string name="r_backup_holds">%1$s, %2$s</string>
+    <plurals name="r_backup_messages">
+        <item quantity="one">%d message</item>
+        <item quantity="other">%d messages</item>
+    </plurals>
+    <plurals name="r_backup_calls">
+        <item quantity="one">%d call</item>
+        <item quantity="other">%d calls</item>
+    </plurals>
+    <string name="r_backup_other_phone">Made with another SIM phone or another app: its numbers are not used, and groups and pictures stay out.</string>
+    <string name="r_backup_restore">Import</string>
+    <string name="r_backup_restored">%1$s and %2$s were added.</string>
+    <string name="r_backup_import_text">What is here stays as it is; importing twice adds nothing. Nothing imported is unread, and nothing is sent. Unpairing removes it too.</string>
+    <string name="r_backup_not_ours">This is not a backup of SimBridge.</string>
+    <string name="r_backup_too_new">A newer version of SimBridge made it.</string>
+    <string name="r_backup_cannot_open">The passphrase is wrong, or the file was changed.</string>
+    <string name="r_backup_damaged">The file is damaged. Nothing was imported.</string>
+    <string name="r_backup_too_large">The file is too large.</string>
+    <string name="r_backup_no_room">It could not be written.</string>
+    <string name="r_backup_not_now">Not now. Try again in a moment.</string>
+
+    <!-- Service codes -->
+    <string name="r_code_title">Service code</string>
+    <string name="r_code_ask">The SIM phone sends this code to the carrier, and the answer is shown here.</string>
+    <string name="r_code_changes">This code changes %1$s at the carrier.</string>
+    <string name="r_code_forwarding">call forwarding</string>
+    <string name="r_code_barring">call barring</string>
+    <string name="r_code_waiting">call waiting</string>
+    <string name="r_code_caller_id">whether your number is shown</string>
+    <string name="r_code_other">a service of the SIM</string>
+    <string name="r_code_cost">Codes can cost money. It is sent once and never repeated by itself.</string>
+    <string name="r_code_change_yes">I want to change it</string>
+    <string name="r_code_run">Send the code</string>
+    <string name="r_code_refused">This code is not sent from here: it is an emergency number, changes a PIN, or erases some phones.</string>
+    <string name="r_code_sending">Sending…</string>
+    <string name="r_code_running">Waiting for the carrier…</string>
+    <string name="r_code_wait">The carrier answers within a minute.</string>
+    <string name="r_code_answered">The carrier says:</string>
+    <string name="r_code_menu">A menu cannot be answered here. Dial your choice as its own code, such as *140*1#.</string>
+    <string name="r_code_not_run">The carrier or the phone did not run it.</string>
+    <string name="r_code_no_service">No network that could take it.</string>
+    <string name="r_code_timeout">No answer in time. It may have been run all the same.</string>
+    <string name="r_code_unknown">Nobody knows what became of it: it may have been run.</string>
+    <string name="r_code_busy">Not now: another code runs, a call is going on, or too many codes.</string>
+    <string name="r_code_not_allowed">SimBridge on the SIM phone may not place calls.</string>
+    <string name="r_code_no_sim">There is no such SIM.</string>
+
+    <!-- Privacy -->
+    <string name="r_privacy_deleting">Deleting</string>
+    <string name="r_privacy_delete_there">Also delete on the SIM phone</string>
+    <string name="r_privacy_delete_there_text">Off: what you delete here stays on the SIM phone. On: you may choose to delete it on both phones, which cannot be undone.</string>
+    <string name="r_privacy_delete_allowed">The SIM phone allows it. Its user can take that back there.</string>
+    <string name="r_privacy_delete_not_allowed">The SIM phone does not allow it now. Its user can switch it on in SimBridge there, under Reading and deleting.</string>
+    <string name="r_delete_here_switch">It is deleted on this phone only; the SIM phone keeps its copy. To delete on both phones, switch it on under Settings, Privacy.</string>
+    <string name="r_kept_files">Files under way</string>
+    <string name="r_kept_files_text">Until they have arrived, or a day passed. What arrived is in Downloads and is yours: unpairing leaves it.</string>
+    <string name="r_kept_files_text_old">Until they have arrived, or a day passed. What arrived is in SimBridge’s own folder: unpairing leaves it, removing SimBridge deletes it.</string>
+    <string name="r_kept_mirror">Notifications of the SIM phone</string>
+    <string name="r_kept_mirror_text">In memory only. Which apps you chose is kept with the pairing.</string>
+    <string name="r_reject_texts">Replies to callers</string>
+    <string name="r_reject_text_hint">A reply</string>
+    <string name="r_reject_texts_text">When a call rings, you can reject it and send one of these as a text from the SIM phone. An empty one is not offered.</string>
+</resources>

@@ -1,0 +1,13 @@
+name: Idea
+description: Something SimBridge could do, or do better.
+labels: [idea]
+body:
+  - type: textarea
+    id: idea
+    attributes: {label: "What would you like, and why?"}
+    validations: {required: true}
+  - type: dropdown
+    id: device
+    attributes:
+      label: Your phones
+      options: [Android with the SIM + iPhone, Android with the SIM + second Android phone, Both, Other]

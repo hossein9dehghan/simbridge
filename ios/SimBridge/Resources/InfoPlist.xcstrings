@@ -1,0 +1,108 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "NSBluetoothAlwaysUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bluetooth connects this device to your Android phone so you can use its SIM for texts and calls."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بلوتوث این دستگاه را به گوشی اندروید شما وصل می‌کند تا از سیم‌کارت آن برای پیام و تماس استفاده کنید."
+          }
+        }
+      }
+    },
+    "NSCameraUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The camera scans the pairing code shown on your Android phone."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "دوربین کد اتصالی را که گوشی اندروید نشان می‌دهد اسکن می‌کند."
+          }
+        }
+      }
+    },
+    "NSMicrophoneUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The microphone carries your voice to the other person during calls through your Android phone. It is used only during calls and nothing is recorded."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "میکروفون در تماس‌هایی که از گوشی اندروید می‌گذرند صدای شما را به طرف مقابل می‌رساند. فقط هنگام تماس استفاده می‌شود و چیزی ضبط نمی‌شود."
+          }
+        }
+      }
+    },
+    "NSLocalNetworkUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The local network connects this device to your Android phone when both are on the same Wi‑Fi."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "وقتی هر دو دستگاه روی یک Wi‑Fi باشند، شبکه‌ی محلی این دستگاه را به گوشی اندروید وصل می‌کند."
+          }
+        }
+      }
+    },
+    "NSContactsUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Names and pictures from this device’s contacts are shown with the calls and texts of your second line. They are read on this device only and never sent anywhere. New contacts are saved only when you add them."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نام و عکس مخاطبین این دستگاه کنار تماس‌ها و پیامک‌های خط دوم شما نشان داده می‌شود. فقط روی همین دستگاه خوانده می‌شوند و هیچ‌جا فرستاده نمی‌شوند. مخاطب تازه فقط وقتی خودتان اضافه کنید ذخیره می‌شود."
+          }
+        }
+      }
+    },
+    "NSPhotoLibraryAddUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pictures and videos that you choose are added to your photos. The app sees nothing that is there."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عکس‌ها و ویدیوهایی که انتخاب می‌کنید به عکس‌های شما اضافه می‌شوند. برنامه چیزی را که آن‌جاست نمی‌بیند."
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

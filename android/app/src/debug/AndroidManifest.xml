@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Debug builds only. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <instrumentation
+        android:name="dev.simbridge.ServerDeviceTest"
+        android:targetPackage="dev.simbridge" />
+
+    <application>
+        <!-- Callers that must be refused by ServerAttachProvider: another process of our own app
+             UID, and an isolated UID. -->
+        <service
+            android:name="dev.simbridge.AppUidCaller"
+            android:exported="false"
+            android:process=":caller" />
+        <service
+            android:name="dev.simbridge.IsolatedCaller"
+            android:exported="false"
+            android:isolatedProcess="true"
+            android:process=":isolated" />
+    </application>
+</manifest>

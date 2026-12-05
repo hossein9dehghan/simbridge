@@ -1,0 +1,41 @@
+{
+  "name": "SimBridge",
+  "identifier": "dev.simbridge.source",
+  "sourceURL": "https://hossein9dehghan.github.io/simbridge/source.json",
+  "apps": [
+    {
+      "name": "SimBridge",
+      "bundleIdentifier": "dev.simbridge.ios",
+      "developerName": "SimBridge",
+      "subtitle": "Your Android number, on your iPhone",
+      "localizedDescription": "Texts and calls of the SIM in your Android phone, over Bluetooth and Wi-Fi. No server, no account. Needs SimBridge on the Android phone.",
+      "iconURL": "https://hossein9dehghan.github.io/simbridge/icon.png",
+      "tintColor": "#000000",
+      "versions": [
+        {
+          "version": "0.1.0",
+          "buildVersion": "15",
+          "date": "2026-12-05",
+          "localizedDescription": "Build 15",
+          "downloadURL": "https://github.com/hossein9dehghan/simbridge/releases/download/v0.1.0-15/SimBridge-0.1.0-15.ipa",
+          "size": 9222940,
+          "minOSVersion": "26.0"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [
+          "com.apple.security.application-groups"
+        ],
+        "privacy": {
+          "NSBluetoothAlwaysUsageDescription": "Connects to your Android phone.",
+          "NSCameraUsageDescription": "Scans the pairing code.",
+          "NSMicrophoneUsageDescription": "Your voice during calls.",
+          "NSLocalNetworkUsageDescription": "Connects over Wi-Fi.",
+          "NSContactsUsageDescription": "Names on calls and texts; read on this iPhone only.",
+          "NSPhotoLibraryAddUsageDescription": "Saves pictures you choose."
+        }
+      }
+    }
+  ],
+  "news": []
+}
